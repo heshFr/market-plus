@@ -1,0 +1,21 @@
+{
+  "name": "marketpulse",
+  "private": true,
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "lint": "turbo lint",
+    "type-check": "turbo type-check",
+    "db:generate": "pnpm --filter @marketpulse/db generate",
+    "db:migrate": "pnpm --filter @marketpulse/db migrate",
+    "db:push": "pnpm --filter @marketpulse/db push"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "^5.7.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  }
+}
