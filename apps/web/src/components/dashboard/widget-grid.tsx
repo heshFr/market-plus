@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useState, lazy, Suspense } from "react";
 import dynamic from "next/dynamic";
 import type { Layout } from "react-grid-layout";
 import "react-grid-layout/css/styles.css";
@@ -18,6 +18,15 @@ const WidthProvider = dynamic(
   { ssr: false },
 ) as unknown as React.ComponentType<React.ComponentProps<typeof import("react-grid-layout").Responsive>>;
 
+import { WatchlistWidget } from "./widgets/watchlist-widget";
+import { NewsFeedWidget } from "./widgets/news-feed-widget";
+import { PriceChartWidget } from "./widgets/price-chart-widget";
+import { AIInsightsWidget } from "./widgets/ai-insights-widget";
+import { AlertsWidget } from "./widgets/alerts-widget";
+import { PortfolioSummaryWidget } from "./widgets/portfolio-summary-widget";
+import { MarketHeatmapWidget } from "./widgets/market-heatmap-widget";
+import { SentimentGaugeWidget } from "./widgets/sentiment-gauge-widget";
+
 const WIDGET_TITLES: Record<WidgetType, string> = {
   watchlist: "Watchlist",
   news_feed: "News Feed",
@@ -29,12 +38,27 @@ const WIDGET_TITLES: Record<WidgetType, string> = {
   sentiment_gauge: "Sentiment",
 };
 
-function WidgetPlaceholder({ type }: { type: WidgetType }) {
-  return (
-    <div className="text-muted flex h-full items-center justify-center text-xs">
-      {WIDGET_TITLES[type]} — coming soon
-    </div>
-  );
+function WidgetRenderer({ type }: { type: WidgetType }) {
+  switch (type) {
+    case "watchlist":
+      return <WatchlistWidget />;
+    case "news_feed":
+      return <NewsFeedWidget />;
+    case "price_chart":
+      return <PriceChartWidget />;
+    case "ai_insights":
+      return <AIInsightsWidget />;
+    case "alerts":
+      return <AlertsWidget />;
+    case "portfolio_summary":
+      return <PortfolioSummaryWidget />;
+    case "market_heatmap":
+      return <MarketHeatmapWidget />;
+    case "sentiment_gauge":
+      return <SentimentGaugeWidget />;
+    default:
+      return <div className="text-muted flex h-full items-center justify-center text-xs">Unknown widget</div>;
+  }
 }
 
 export function WidgetGrid() {
@@ -95,7 +119,7 @@ export function WidgetGrid() {
         {widgets.map((w) => (
           <div key={w.id}>
             <WidgetContainer widgetId={w.id} title={WIDGET_TITLES[w.type]}>
-              <WidgetPlaceholder type={w.type} />
+              <WidgetRenderer type={w.type} />
             </WidgetContainer>
           </div>
         ))}
