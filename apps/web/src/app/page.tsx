@@ -1,17 +1,26 @@
+"use client";
+import { LandingNav } from "@/components/landing/landing-nav";
+import { HeroSection } from "@/components/landing/hero-section";
+import { LandingTicker } from "@/components/landing/landing-ticker";
+import { FeatureShowcase } from "@/components/landing/feature-showcase";
+import { LiveDemoWidget } from "@/components/landing/live-demo-widget";
+import { SocialProof } from "@/components/landing/social-proof";
+import { Footer } from "@/components/landing/footer";
+
 export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 px-6">
-      <h1 className="text-5xl font-bold tracking-tight">MarketPulse</h1>
-      <p className="max-w-xl text-center text-muted">
-        Real-time global markets intelligence — AI-powered news sentiment, smart alerts, portfolio
-        tracking, and a premium dashboard.
-      </p>
-      <a
-        href="/dashboard"
-        className="rounded-lg bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-hover"
-      >
-        Open dashboard
-      </a>
-    </main>
+    <div className="min-h-screen bg-background">
+      <LandingNav />
+      <HeroSection />
+      <LandingTicker />
+      <section id="features">
+        <FeatureShowcase />
+      </section>
+      <section id="demo">
+        <LiveDemoWidget />
+      </section>
+      <SocialProof />
+      <Footer />
+    </div>
   );
 }
