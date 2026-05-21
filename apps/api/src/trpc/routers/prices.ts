@@ -50,4 +50,37 @@ export const pricesRouter = router({
       .orderBy(desc(assetPrices.timestamp))
       .limit(1000);
   }),
+
+  /**
+   * Macro snapshot — the six values that anchor every Indian trader's morning:
+   * Nifty50, BankNifty, IndiaVIX, INR/USD, Brent crude, Gold.
+   * Pulls the most recent row per symbol from `asset_prices`.
+   */
+  macroSnapshot: publicProcedure.query(async () => {
+    const SYMBOLS = ["NIFTY50", "BANKNIFTY", "INDIAVIX", "INRUSD", "BRENT", "XAU"] as const;
+    type Sym = (typeof SYMBOLS)[number];
+    const result: Record<Sym, { price: number; changePct: number | null; updatedAt: Date } | null> = {
+      NIFTY50: null,
+      BANKNIFTY: null,
+      INDIAVIX: null,
+      INRUSD: null,
+      BRENT: null,
+      XAU: null,
+    };
+    for (const sym of SYMBOLS) {
+      const [row] = await db
+        .select()
+        .from(assetPrices)
+        .where(eq(assetPrices.symbol, sym))
+        .orderBy(desc(assetPrices.timestamp))
+        .limit(1);
+      if (!row) continue;
+      result[sym] = {
+        price: Number(row.price),
+        changePct: row.changePct != null ? Number(row.changePct) : null,
+        updatedAt: row.timestamp,
+      };
+    }
+    return result;
+  }),
 });

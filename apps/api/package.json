@@ -7,28 +7,37 @@
     "./router": "./src/trpc/router.ts"
   },
   "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "build": "tsx src/index.ts",
-    "type-check": "tsc --noEmit"
+    "dev": "tsx watch --env-file=../../.env src/server.ts",
+    "build": "echo 'api built by vercel functions'",
+    "start": "tsx --env-file=../../.env src/server.ts",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
-    "hono": "^4.7.0",
+    "@hono/node-server": "^1.19.14",
     "@hono/trpc-server": "^0.3.0",
-    "@trpc/server": "^11.0.0",
+    "@marketpulse/ai": "workspace:*",
+    "@marketpulse/db": "workspace:*",
+    "@marketpulse/notifications": "workspace:*",
+    "@marketpulse/outcome-tracker": "workspace:*",
+    "@marketpulse/prediction-engine": "workspace:*",
+    "@marketpulse/shared": "workspace:*",
     "@supabase/supabase-js": "^2.49.0",
-    "@upstash/redis": "^1.34.0",
+    "@trpc/server": "^11.0.0",
+    "@upstash/qstash": "^2.7.0",
     "@upstash/ratelimit": "^2.0.0",
+    "@upstash/redis": "^1.34.0",
     "drizzle-orm": "^0.39.0",
+    "hono": "^4.7.0",
     "postgres": "^3.4.5",
     "superjson": "^2.2.0",
-    "zod": "^3.24.0",
-    "@marketpulse/shared": "workspace:*",
-    "@marketpulse/db": "workspace:*",
-    "@marketpulse/ai": "workspace:*"
+    "zod": "^3.24.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
     "tsx": "^4.19.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.9"
   }
 }

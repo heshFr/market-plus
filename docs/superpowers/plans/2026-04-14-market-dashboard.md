@@ -253,6 +253,7 @@ marketpulse/
 ### Task 1: Initialize Turborepo Monorepo
 
 **Files:**
+
 - Create: `package.json`
 - Create: `pnpm-workspace.yaml`
 - Create: `turbo.json`
@@ -431,6 +432,7 @@ git commit -m "feat: initialize turborepo monorepo with base config"
 ### Task 2: Create Shared Package — Types & Schemas
 
 **Files:**
+
 - Create: `packages/shared/package.json`
 - Create: `packages/shared/tsconfig.json`
 - Create: `packages/shared/src/index.ts`
@@ -489,7 +491,13 @@ git commit -m "feat: initialize turborepo monorepo with base config"
 
 ```typescript
 // packages/shared/src/constants/asset-types.ts
-export const ASSET_TYPES = ["stock", "crypto", "forex", "commodity", "index"] as const;
+export const ASSET_TYPES = [
+  "stock",
+  "crypto",
+  "forex",
+  "commodity",
+  "index",
+] as const;
 export type AssetType = (typeof ASSET_TYPES)[number];
 
 export const ASSET_TYPE_LABELS: Record<AssetType, string> = {
@@ -527,38 +535,230 @@ export interface MarketInfo {
 }
 
 export const MARKETS: MarketInfo[] = [
-  { name: "NYSE", code: "US", timezone: "America/New_York", openHour: 9, openMinute: 30, closeHour: 16, closeMinute: 0, weekdays: [1,2,3,4,5], country: "United States", countryCode: "US", lat: 40.7128, lng: -74.006 },
-  { name: "NASDAQ", code: "US", timezone: "America/New_York", openHour: 9, openMinute: 30, closeHour: 16, closeMinute: 0, weekdays: [1,2,3,4,5], country: "United States", countryCode: "US", lat: 40.7128, lng: -74.006 },
-  { name: "LSE", code: "L", timezone: "Europe/London", openHour: 8, openMinute: 0, closeHour: 16, closeMinute: 30, weekdays: [1,2,3,4,5], country: "United Kingdom", countryCode: "GB", lat: 51.5074, lng: -0.1278 },
-  { name: "TSE", code: "T", timezone: "Asia/Tokyo", openHour: 9, openMinute: 0, closeHour: 15, closeMinute: 0, weekdays: [1,2,3,4,5], country: "Japan", countryCode: "JP", lat: 35.6762, lng: 139.6503 },
-  { name: "SSE", code: "SS", timezone: "Asia/Shanghai", openHour: 9, openMinute: 30, closeHour: 15, closeMinute: 0, weekdays: [1,2,3,4,5], country: "China", countryCode: "CN", lat: 31.2304, lng: 121.4737 },
-  { name: "HKEX", code: "HK", timezone: "Asia/Hong_Kong", openHour: 9, openMinute: 30, closeHour: 16, closeMinute: 0, weekdays: [1,2,3,4,5], country: "Hong Kong", countryCode: "HK", lat: 22.3193, lng: 114.1694 },
-  { name: "Euronext", code: "PA", timezone: "Europe/Paris", openHour: 9, openMinute: 0, closeHour: 17, closeMinute: 30, weekdays: [1,2,3,4,5], country: "France", countryCode: "FR", lat: 48.8566, lng: 2.3522 },
-  { name: "XETRA", code: "DE", timezone: "Europe/Berlin", openHour: 9, openMinute: 0, closeHour: 17, closeMinute: 30, weekdays: [1,2,3,4,5], country: "Germany", countryCode: "DE", lat: 50.1109, lng: 8.6821 },
-  { name: "BSE", code: "BO", timezone: "Asia/Kolkata", openHour: 9, openMinute: 15, closeHour: 15, closeMinute: 30, weekdays: [1,2,3,4,5], country: "India", countryCode: "IN", lat: 18.9388, lng: 72.8354 },
-  { name: "ASX", code: "AX", timezone: "Australia/Sydney", openHour: 10, openMinute: 0, closeHour: 16, closeMinute: 0, weekdays: [1,2,3,4,5], country: "Australia", countryCode: "AU", lat: -33.8688, lng: 151.2093 },
-  { name: "TSX", code: "TO", timezone: "America/Toronto", openHour: 9, openMinute: 30, closeHour: 16, closeMinute: 0, weekdays: [1,2,3,4,5], country: "Canada", countryCode: "CA", lat: 43.6532, lng: -79.3832 },
-  { name: "B3", code: "SA", timezone: "America/Sao_Paulo", openHour: 10, openMinute: 0, closeHour: 17, closeMinute: 0, weekdays: [1,2,3,4,5], country: "Brazil", countryCode: "BR", lat: -23.5505, lng: -46.6333 },
+  {
+    name: "NYSE",
+    code: "US",
+    timezone: "America/New_York",
+    openHour: 9,
+    openMinute: 30,
+    closeHour: 16,
+    closeMinute: 0,
+    weekdays: [1, 2, 3, 4, 5],
+    country: "United States",
+    countryCode: "US",
+    lat: 40.7128,
+    lng: -74.006,
+  },
+  {
+    name: "NASDAQ",
+    code: "US",
+    timezone: "America/New_York",
+    openHour: 9,
+    openMinute: 30,
+    closeHour: 16,
+    closeMinute: 0,
+    weekdays: [1, 2, 3, 4, 5],
+    country: "United States",
+    countryCode: "US",
+    lat: 40.7128,
+    lng: -74.006,
+  },
+  {
+    name: "LSE",
+    code: "L",
+    timezone: "Europe/London",
+    openHour: 8,
+    openMinute: 0,
+    closeHour: 16,
+    closeMinute: 30,
+    weekdays: [1, 2, 3, 4, 5],
+    country: "United Kingdom",
+    countryCode: "GB",
+    lat: 51.5074,
+    lng: -0.1278,
+  },
+  {
+    name: "TSE",
+    code: "T",
+    timezone: "Asia/Tokyo",
+    openHour: 9,
+    openMinute: 0,
+    closeHour: 15,
+    closeMinute: 0,
+    weekdays: [1, 2, 3, 4, 5],
+    country: "Japan",
+    countryCode: "JP",
+    lat: 35.6762,
+    lng: 139.6503,
+  },
+  {
+    name: "SSE",
+    code: "SS",
+    timezone: "Asia/Shanghai",
+    openHour: 9,
+    openMinute: 30,
+    closeHour: 15,
+    closeMinute: 0,
+    weekdays: [1, 2, 3, 4, 5],
+    country: "China",
+    countryCode: "CN",
+    lat: 31.2304,
+    lng: 121.4737,
+  },
+  {
+    name: "HKEX",
+    code: "HK",
+    timezone: "Asia/Hong_Kong",
+    openHour: 9,
+    openMinute: 30,
+    closeHour: 16,
+    closeMinute: 0,
+    weekdays: [1, 2, 3, 4, 5],
+    country: "Hong Kong",
+    countryCode: "HK",
+    lat: 22.3193,
+    lng: 114.1694,
+  },
+  {
+    name: "Euronext",
+    code: "PA",
+    timezone: "Europe/Paris",
+    openHour: 9,
+    openMinute: 0,
+    closeHour: 17,
+    closeMinute: 30,
+    weekdays: [1, 2, 3, 4, 5],
+    country: "France",
+    countryCode: "FR",
+    lat: 48.8566,
+    lng: 2.3522,
+  },
+  {
+    name: "XETRA",
+    code: "DE",
+    timezone: "Europe/Berlin",
+    openHour: 9,
+    openMinute: 0,
+    closeHour: 17,
+    closeMinute: 30,
+    weekdays: [1, 2, 3, 4, 5],
+    country: "Germany",
+    countryCode: "DE",
+    lat: 50.1109,
+    lng: 8.6821,
+  },
+  {
+    name: "BSE",
+    code: "BO",
+    timezone: "Asia/Kolkata",
+    openHour: 9,
+    openMinute: 15,
+    closeHour: 15,
+    closeMinute: 30,
+    weekdays: [1, 2, 3, 4, 5],
+    country: "India",
+    countryCode: "IN",
+    lat: 18.9388,
+    lng: 72.8354,
+  },
+  {
+    name: "ASX",
+    code: "AX",
+    timezone: "Australia/Sydney",
+    openHour: 10,
+    openMinute: 0,
+    closeHour: 16,
+    closeMinute: 0,
+    weekdays: [1, 2, 3, 4, 5],
+    country: "Australia",
+    countryCode: "AU",
+    lat: -33.8688,
+    lng: 151.2093,
+  },
+  {
+    name: "TSX",
+    code: "TO",
+    timezone: "America/Toronto",
+    openHour: 9,
+    openMinute: 30,
+    closeHour: 16,
+    closeMinute: 0,
+    weekdays: [1, 2, 3, 4, 5],
+    country: "Canada",
+    countryCode: "CA",
+    lat: 43.6532,
+    lng: -79.3832,
+  },
+  {
+    name: "B3",
+    code: "SA",
+    timezone: "America/Sao_Paulo",
+    openHour: 10,
+    openMinute: 0,
+    closeHour: 17,
+    closeMinute: 0,
+    weekdays: [1, 2, 3, 4, 5],
+    country: "Brazil",
+    countryCode: "BR",
+    lat: -23.5505,
+    lng: -46.6333,
+  },
 ];
 
 export const CRYPTO_MARKET: MarketInfo = {
-  name: "Crypto", code: "CRYPTO", timezone: "UTC", openHour: 0, openMinute: 0, closeHour: 23, closeMinute: 59, weekdays: [0,1,2,3,4,5,6], country: "Global", countryCode: "GLOBAL", lat: 0, lng: 0,
+  name: "Crypto",
+  code: "CRYPTO",
+  timezone: "UTC",
+  openHour: 0,
+  openMinute: 0,
+  closeHour: 23,
+  closeMinute: 59,
+  weekdays: [0, 1, 2, 3, 4, 5, 6],
+  country: "Global",
+  countryCode: "GLOBAL",
+  lat: 0,
+  lng: 0,
 };
 
 export const FOREX_MARKET: MarketInfo = {
-  name: "Forex", code: "FOREX", timezone: "UTC", openHour: 0, openMinute: 0, closeHour: 23, closeMinute: 59, weekdays: [1,2,3,4,5], country: "Global", countryCode: "GLOBAL", lat: 0, lng: 0,
+  name: "Forex",
+  code: "FOREX",
+  timezone: "UTC",
+  openHour: 0,
+  openMinute: 0,
+  closeHour: 23,
+  closeMinute: 59,
+  weekdays: [1, 2, 3, 4, 5],
+  country: "Global",
+  countryCode: "GLOBAL",
+  lat: 0,
+  lng: 0,
 };
 
-export function isMarketOpen(market: MarketInfo, now: Date = new Date()): boolean {
+export function isMarketOpen(
+  market: MarketInfo,
+  now: Date = new Date(),
+): boolean {
   const formatter = new Intl.DateTimeFormat("en-US", {
     timeZone: market.timezone,
-    hour: "numeric", minute: "numeric", hour12: false, weekday: "short",
+    hour: "numeric",
+    minute: "numeric",
+    hour12: false,
+    weekday: "short",
   });
   const parts = formatter.formatToParts(now);
-  const hour = parseInt(parts.find(p => p.type === "hour")!.value);
-  const minute = parseInt(parts.find(p => p.type === "minute")!.value);
-  const dayMap: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-  const weekday = dayMap[parts.find(p => p.type === "weekday")!.value]!;
+  const hour = parseInt(parts.find((p) => p.type === "hour")!.value);
+  const minute = parseInt(parts.find((p) => p.type === "minute")!.value);
+  const dayMap: Record<string, number> = {
+    Sun: 0,
+    Mon: 1,
+    Tue: 2,
+    Wed: 3,
+    Thu: 4,
+    Fri: 5,
+    Sat: 6,
+  };
+  const weekday = dayMap[parts.find((p) => p.type === "weekday")!.value]!;
   if (!market.weekdays.includes(weekday)) return false;
   const currentMinutes = hour * 60 + minute;
   const openMinutes = market.openHour * 60 + market.openMinute;
@@ -614,7 +814,15 @@ export interface OHLCVCandle {
   volume: number;
 }
 
-export type CandleInterval = "1m" | "5m" | "15m" | "1h" | "4h" | "1d" | "1w" | "1M";
+export type CandleInterval =
+  | "1m"
+  | "5m"
+  | "15m"
+  | "1h"
+  | "4h"
+  | "1d"
+  | "1w"
+  | "1M";
 
 export interface AssetSearchResult {
   symbol: string;
@@ -698,7 +906,12 @@ export interface AlertConditionGroup {
   rules: AlertCondition[];
 }
 
-export type NotificationChannel = "in_app" | "push" | "email" | "telegram" | "discord";
+export type NotificationChannel =
+  | "in_app"
+  | "push"
+  | "email"
+  | "telegram"
+  | "discord";
 
 export interface AlertRule {
   id: string;
@@ -718,7 +931,10 @@ export interface AlertTrigger {
   ruleId: string;
   triggeredAt: string;
   triggerData: Record<string, unknown>;
-  notificationStatus: Record<NotificationChannel, "sent" | "failed" | "skipped">;
+  notificationStatus: Record<
+    NotificationChannel,
+    "sent" | "failed" | "skipped"
+  >;
 }
 ```
 
@@ -795,25 +1011,63 @@ export interface DashboardLayout {
   createdAt: string;
 }
 
-export type LayoutTemplate = "day_trader" | "swing_trader" | "crypto_focus" | "global_overview" | "news_junkie";
+export type LayoutTemplate =
+  | "day_trader"
+  | "swing_trader"
+  | "crypto_focus"
+  | "global_overview"
+  | "news_junkie";
 
-export const LAYOUT_TEMPLATES: Record<LayoutTemplate, { name: string; description: string; widgets: Omit<WidgetConfig, "id">[] }> = {
+export const LAYOUT_TEMPLATES: Record<
+  LayoutTemplate,
+  { name: string; description: string; widgets: Omit<WidgetConfig, "id">[] }
+> = {
   day_trader: {
     name: "Day Trader",
-    description: "Fast-paced layout with large chart, level 2 data, and real-time alerts",
+    description:
+      "Fast-paced layout with large chart, level 2 data, and real-time alerts",
     widgets: [
-      { type: "price_chart", x: 0, y: 0, w: 8, h: 4, settings: { interval: "1m", showVolume: true } },
-      { type: "watchlist", x: 8, y: 0, w: 4, h: 4, settings: { compact: true } },
+      {
+        type: "price_chart",
+        x: 0,
+        y: 0,
+        w: 8,
+        h: 4,
+        settings: { interval: "1m", showVolume: true },
+      },
+      {
+        type: "watchlist",
+        x: 8,
+        y: 0,
+        w: 4,
+        h: 4,
+        settings: { compact: true },
+      },
       { type: "alerts", x: 0, y: 4, w: 4, h: 3, settings: {} },
-      { type: "news_feed", x: 4, y: 4, w: 4, h: 3, settings: { compact: true } },
+      {
+        type: "news_feed",
+        x: 4,
+        y: 4,
+        w: 4,
+        h: 3,
+        settings: { compact: true },
+      },
       { type: "sentiment_gauge", x: 8, y: 4, w: 4, h: 3, settings: {} },
     ],
   },
   swing_trader: {
     name: "Swing Trader",
-    description: "Balanced view with chart, AI insights, and portfolio overview",
+    description:
+      "Balanced view with chart, AI insights, and portfolio overview",
     widgets: [
-      { type: "price_chart", x: 0, y: 0, w: 6, h: 4, settings: { interval: "1d", showVolume: true } },
+      {
+        type: "price_chart",
+        x: 0,
+        y: 0,
+        w: 6,
+        h: 4,
+        settings: { interval: "1d", showVolume: true },
+      },
       { type: "ai_insights", x: 6, y: 0, w: 6, h: 4, settings: {} },
       { type: "watchlist", x: 0, y: 4, w: 4, h: 3, settings: {} },
       { type: "portfolio_summary", x: 4, y: 4, w: 4, h: 3, settings: {} },
@@ -824,18 +1078,61 @@ export const LAYOUT_TEMPLATES: Record<LayoutTemplate, { name: string; descriptio
     name: "Crypto Focus",
     description: "Crypto-centric with 24/7 market view and sentiment tracking",
     widgets: [
-      { type: "market_heatmap", x: 0, y: 0, w: 8, h: 4, settings: { assetType: "crypto" } },
-      { type: "watchlist", x: 8, y: 0, w: 4, h: 4, settings: { filter: "crypto" } },
-      { type: "price_chart", x: 0, y: 4, w: 6, h: 3, settings: { symbol: "BTC-USD", interval: "1h" } },
-      { type: "sentiment_gauge", x: 6, y: 4, w: 3, h: 3, settings: { scope: "crypto" } },
-      { type: "news_feed", x: 9, y: 4, w: 3, h: 3, settings: { filter: "crypto" } },
+      {
+        type: "market_heatmap",
+        x: 0,
+        y: 0,
+        w: 8,
+        h: 4,
+        settings: { assetType: "crypto" },
+      },
+      {
+        type: "watchlist",
+        x: 8,
+        y: 0,
+        w: 4,
+        h: 4,
+        settings: { filter: "crypto" },
+      },
+      {
+        type: "price_chart",
+        x: 0,
+        y: 4,
+        w: 6,
+        h: 3,
+        settings: { symbol: "BTC-USD", interval: "1h" },
+      },
+      {
+        type: "sentiment_gauge",
+        x: 6,
+        y: 4,
+        w: 3,
+        h: 3,
+        settings: { scope: "crypto" },
+      },
+      {
+        type: "news_feed",
+        x: 9,
+        y: 4,
+        w: 3,
+        h: 3,
+        settings: { filter: "crypto" },
+      },
     ],
   },
   global_overview: {
     name: "Global Overview",
-    description: "Bird's eye view of world markets with heatmap and sector analysis",
+    description:
+      "Bird's eye view of world markets with heatmap and sector analysis",
     widgets: [
-      { type: "market_heatmap", x: 0, y: 0, w: 12, h: 4, settings: { assetType: "stock" } },
+      {
+        type: "market_heatmap",
+        x: 0,
+        y: 0,
+        w: 12,
+        h: 4,
+        settings: { assetType: "stock" },
+      },
       { type: "watchlist", x: 0, y: 4, w: 4, h: 3, settings: {} },
       { type: "news_feed", x: 4, y: 4, w: 4, h: 3, settings: {} },
       { type: "ai_insights", x: 8, y: 4, w: 4, h: 3, settings: {} },
@@ -845,9 +1142,23 @@ export const LAYOUT_TEMPLATES: Record<LayoutTemplate, { name: string; descriptio
     name: "News Junkie",
     description: "News-first layout with AI analysis front and center",
     widgets: [
-      { type: "news_feed", x: 0, y: 0, w: 8, h: 4, settings: { expanded: true } },
+      {
+        type: "news_feed",
+        x: 0,
+        y: 0,
+        w: 8,
+        h: 4,
+        settings: { expanded: true },
+      },
       { type: "sentiment_gauge", x: 8, y: 0, w: 4, h: 2, settings: {} },
-      { type: "watchlist", x: 8, y: 2, w: 4, h: 2, settings: { compact: true } },
+      {
+        type: "watchlist",
+        x: 8,
+        y: 2,
+        w: 4,
+        h: 2,
+        settings: { compact: true },
+      },
       { type: "ai_insights", x: 0, y: 4, w: 6, h: 3, settings: {} },
       { type: "alerts", x: 6, y: 4, w: 6, h: 3, settings: {} },
     ],
@@ -859,7 +1170,12 @@ export const LAYOUT_TEMPLATES: Record<LayoutTemplate, { name: string; descriptio
 // packages/shared/src/types/notifications.ts
 import type { NotificationChannel } from "./alerts.js";
 
-export type NotificationType = "alert_triggered" | "news_critical" | "ai_insight" | "price_milestone" | "system";
+export type NotificationType =
+  | "alert_triggered"
+  | "news_critical"
+  | "ai_insight"
+  | "price_milestone"
+  | "system";
 export type NotificationSeverity = "critical" | "high" | "medium" | "low";
 
 export interface AppNotification {
@@ -887,7 +1203,13 @@ export interface NotificationPreferences {
 export const DEFAULT_NOTIFICATION_PREFERENCES: NotificationPreferences = {
   quietHoursStart: null,
   quietHoursEnd: null,
-  channels: { in_app: true, push: true, email: true, telegram: false, discord: false },
+  channels: {
+    in_app: true,
+    push: true,
+    email: true,
+    telegram: false,
+    discord: false,
+  },
   severityChannels: {
     critical: ["in_app", "push", "email"],
     high: ["in_app", "push"],
@@ -928,7 +1250,16 @@ export const candleRequestSchema = z.object({
 import { z } from "zod";
 
 const conditionSchema = z.object({
-  type: z.enum(["price_above", "price_below", "price_change_pct", "sentiment_shift", "volume_spike", "news_mentions", "market_status", "correlation_break"]),
+  type: z.enum([
+    "price_above",
+    "price_below",
+    "price_change_pct",
+    "sentiment_shift",
+    "volume_spike",
+    "news_mentions",
+    "market_status",
+    "correlation_break",
+  ]),
   symbol: z.string().optional(),
   value: z.number().optional(),
   operator: z.enum(["gt", "lt", "gte", "lte", "eq"]).optional(),
@@ -947,7 +1278,13 @@ const conditionGroupSchema = z.object({
   rules: z.array(conditionSchema).min(1).max(10),
 });
 
-export const channelSchema = z.enum(["in_app", "push", "email", "telegram", "discord"]);
+export const channelSchema = z.enum([
+  "in_app",
+  "push",
+  "email",
+  "telegram",
+  "discord",
+]);
 
 export const createAlertRuleSchema = z.object({
   name: z.string().min(1).max(100),
@@ -987,8 +1324,14 @@ export const updateHoldingSchema = z.object({
 import { z } from "zod";
 
 const widgetTypeSchema = z.enum([
-  "watchlist", "news_feed", "price_chart", "ai_insights",
-  "alerts", "portfolio_summary", "market_heatmap", "sentiment_gauge",
+  "watchlist",
+  "news_feed",
+  "price_chart",
+  "ai_insights",
+  "alerts",
+  "portfolio_summary",
+  "market_heatmap",
+  "sentiment_gauge",
 ]);
 
 const widgetConfigSchema = z.object({
@@ -1008,7 +1351,11 @@ export const saveDashboardLayoutSchema = z.object({
 });
 
 export const layoutTemplateSchema = z.enum([
-  "day_trader", "swing_trader", "crypto_focus", "global_overview", "news_junkie",
+  "day_trader",
+  "swing_trader",
+  "crypto_focus",
+  "global_overview",
+  "news_junkie",
 ]);
 ```
 
@@ -1069,6 +1416,7 @@ git commit -m "feat: add shared package with types, Zod schemas, and market cons
 ### Task 3: Create Database Package — Drizzle Schema
 
 **Files:**
+
 - Create: `packages/db/package.json`
 - Create: `packages/db/tsconfig.json`
 - Create: `packages/db/drizzle.config.ts`
@@ -1172,22 +1520,36 @@ export const userPreferences = pgTable("user_preferences", {
   theme: text("theme").notNull().default("dark"),
   timezone: text("timezone").notNull().default("America/New_York"),
   defaultLayout: text("default_layout"),
-  notificationPreferences: jsonb("notification_preferences").notNull().default({
-    quietHoursStart: null,
-    quietHoursEnd: null,
-    channels: { in_app: true, push: true, email: true, telegram: false, discord: false },
-    severityChannels: {
-      critical: ["in_app", "push", "email"],
-      high: ["in_app", "push"],
-      medium: ["in_app"],
-      low: ["in_app"],
-    },
-    telegramChatId: null,
-    discordWebhookUrl: null,
+  notificationPreferences: jsonb("notification_preferences")
+    .notNull()
+    .default({
+      quietHoursStart: null,
+      quietHoursEnd: null,
+      channels: {
+        in_app: true,
+        push: true,
+        email: true,
+        telegram: false,
+        discord: false,
+      },
+      severityChannels: {
+        critical: ["in_app", "push", "email"],
+        high: ["in_app", "push"],
+        medium: ["in_app"],
+        low: ["in_app"],
+      },
+      telegramChatId: null,
+      discordWebhookUrl: null,
+    }),
+  onboardingCompleted: timestamp("onboarding_completed", {
+    withTimezone: true,
   }),
-  onboardingCompleted: timestamp("onboarding_completed", { withTimezone: true }),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
 });
 ```
 
@@ -1195,240 +1557,394 @@ export const userPreferences = pgTable("user_preferences", {
 
 ```typescript
 // packages/db/src/schema/assets.ts
-import { pgTable, uuid, text, varchar, jsonb, timestamp, index } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  uuid,
+  text,
+  varchar,
+  jsonb,
+  timestamp,
+  index,
+} from "drizzle-orm/pg-core";
 
-export const assets = pgTable("assets", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  symbol: varchar("symbol", { length: 20 }).notNull().unique(),
-  name: text("name").notNull(),
-  type: varchar("type", { length: 20 }).notNull(), // stock, crypto, forex, commodity, index
-  exchange: varchar("exchange", { length: 20 }),
-  sector: varchar("sector", { length: 100 }),
-  country: varchar("country", { length: 100 }),
-  logoUrl: text("logo_url"),
-  metadata: jsonb("metadata").notNull().default({}),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [
-  index("assets_type_idx").on(table.type),
-  index("assets_symbol_idx").on(table.symbol),
-  index("assets_sector_idx").on(table.sector),
-]);
+export const assets = pgTable(
+  "assets",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    symbol: varchar("symbol", { length: 20 }).notNull().unique(),
+    name: text("name").notNull(),
+    type: varchar("type", { length: 20 }).notNull(), // stock, crypto, forex, commodity, index
+    exchange: varchar("exchange", { length: 20 }),
+    sector: varchar("sector", { length: 100 }),
+    country: varchar("country", { length: 100 }),
+    logoUrl: text("logo_url"),
+    metadata: jsonb("metadata").notNull().default({}),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("assets_type_idx").on(table.type),
+    index("assets_symbol_idx").on(table.symbol),
+    index("assets_sector_idx").on(table.sector),
+  ],
+);
 ```
 
 ```typescript
 // packages/db/src/schema/prices.ts
-import { pgTable, uuid, varchar, real, bigint, timestamp, index } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  uuid,
+  varchar,
+  real,
+  bigint,
+  timestamp,
+  index,
+} from "drizzle-orm/pg-core";
 
-export const assetPrices = pgTable("asset_prices", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  symbol: varchar("symbol", { length: 20 }).notNull(),
-  price: real("price").notNull(),
-  open: real("open"),
-  high: real("high"),
-  low: real("low"),
-  close: real("close"),
-  volume: bigint("volume", { mode: "number" }),
-  changePct: real("change_pct"),
-  timestamp: timestamp("timestamp", { withTimezone: true }).notNull(),
-}, (table) => [
-  index("prices_symbol_ts_idx").on(table.symbol, table.timestamp),
-  index("prices_ts_idx").on(table.timestamp),
-]);
+export const assetPrices = pgTable(
+  "asset_prices",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    symbol: varchar("symbol", { length: 20 }).notNull(),
+    price: real("price").notNull(),
+    open: real("open"),
+    high: real("high"),
+    low: real("low"),
+    close: real("close"),
+    volume: bigint("volume", { mode: "number" }),
+    changePct: real("change_pct"),
+    timestamp: timestamp("timestamp", { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    index("prices_symbol_ts_idx").on(table.symbol, table.timestamp),
+    index("prices_ts_idx").on(table.timestamp),
+  ],
+);
 
-export const assetCandles = pgTable("asset_candles", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  symbol: varchar("symbol", { length: 20 }).notNull(),
-  interval: varchar("interval", { length: 5 }).notNull(), // 5m, 15m, 1h, 4h, 1d
-  open: real("open").notNull(),
-  high: real("high").notNull(),
-  low: real("low").notNull(),
-  close: real("close").notNull(),
-  volume: bigint("volume", { mode: "number" }).notNull().default(0),
-  timestamp: timestamp("timestamp", { withTimezone: true }).notNull(),
-}, (table) => [
-  index("candles_symbol_interval_ts_idx").on(table.symbol, table.interval, table.timestamp),
-]);
+export const assetCandles = pgTable(
+  "asset_candles",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    symbol: varchar("symbol", { length: 20 }).notNull(),
+    interval: varchar("interval", { length: 5 }).notNull(), // 5m, 15m, 1h, 4h, 1d
+    open: real("open").notNull(),
+    high: real("high").notNull(),
+    low: real("low").notNull(),
+    close: real("close").notNull(),
+    volume: bigint("volume", { mode: "number" }).notNull().default(0),
+    timestamp: timestamp("timestamp", { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    index("candles_symbol_interval_ts_idx").on(
+      table.symbol,
+      table.interval,
+      table.timestamp,
+    ),
+  ],
+);
 ```
 
 - [ ] **Step 5: Create schema — watchlists**
 
 ```typescript
 // packages/db/src/schema/watchlists.ts
-import { pgTable, uuid, text, varchar, integer, timestamp, index } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  uuid,
+  text,
+  varchar,
+  integer,
+  timestamp,
+  index,
+} from "drizzle-orm/pg-core";
 import { boolean } from "drizzle-orm/pg-core";
 
-export const watchlists = pgTable("watchlists", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: uuid("user_id").notNull(),
-  name: text("name").notNull(),
-  sortOrder: integer("sort_order").notNull().default(0),
-  isDefault: boolean("is_default").notNull().default(false),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [
-  index("watchlists_user_idx").on(table.userId),
-]);
+export const watchlists = pgTable(
+  "watchlists",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull(),
+    name: text("name").notNull(),
+    sortOrder: integer("sort_order").notNull().default(0),
+    isDefault: boolean("is_default").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index("watchlists_user_idx").on(table.userId)],
+);
 
-export const watchlistItems = pgTable("watchlist_items", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  watchlistId: uuid("watchlist_id").notNull().references(() => watchlists.id, { onDelete: "cascade" }),
-  symbol: varchar("symbol", { length: 20 }).notNull(),
-  assetType: varchar("asset_type", { length: 20 }).notNull(),
-  sortOrder: integer("sort_order").notNull().default(0),
-  addedAt: timestamp("added_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [
-  index("watchlist_items_wl_idx").on(table.watchlistId),
-]);
+export const watchlistItems = pgTable(
+  "watchlist_items",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    watchlistId: uuid("watchlist_id")
+      .notNull()
+      .references(() => watchlists.id, { onDelete: "cascade" }),
+    symbol: varchar("symbol", { length: 20 }).notNull(),
+    assetType: varchar("asset_type", { length: 20 }).notNull(),
+    sortOrder: integer("sort_order").notNull().default(0),
+    addedAt: timestamp("added_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index("watchlist_items_wl_idx").on(table.watchlistId)],
+);
 ```
 
 - [ ] **Step 6: Create schema — news**
 
 ```typescript
 // packages/db/src/schema/news.ts
-import { pgTable, uuid, text, varchar, real, timestamp, jsonb, index } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  uuid,
+  text,
+  varchar,
+  real,
+  timestamp,
+  jsonb,
+  index,
+} from "drizzle-orm/pg-core";
 
-export const newsArticles = pgTable("news_articles", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  title: text("title").notNull(),
-  source: varchar("source", { length: 100 }).notNull(),
-  url: text("url").notNull().unique(),
-  publishedAt: timestamp("published_at", { withTimezone: true }).notNull(),
-  contentSnippet: text("content_snippet"),
-  imageUrl: text("image_url"),
-  urlHash: varchar("url_hash", { length: 64 }).notNull().unique(),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [
-  index("news_published_idx").on(table.publishedAt),
-  index("news_source_idx").on(table.source),
-]);
+export const newsArticles = pgTable(
+  "news_articles",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    title: text("title").notNull(),
+    source: varchar("source", { length: 100 }).notNull(),
+    url: text("url").notNull().unique(),
+    publishedAt: timestamp("published_at", { withTimezone: true }).notNull(),
+    contentSnippet: text("content_snippet"),
+    imageUrl: text("image_url"),
+    urlHash: varchar("url_hash", { length: 64 }).notNull().unique(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("news_published_idx").on(table.publishedAt),
+    index("news_source_idx").on(table.source),
+  ],
+);
 
-export const newsAnalysis = pgTable("news_analysis", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  articleId: uuid("article_id").notNull().references(() => newsArticles.id, { onDelete: "cascade" }).unique(),
-  sentimentScore: real("sentiment_score").notNull(),
-  sentimentLabel: varchar("sentiment_label", { length: 10 }).notNull(),
-  confidence: real("confidence").notNull(),
-  impactSummary: text("impact_summary"),
-  affectedAssets: jsonb("affected_assets").notNull().default([]),
-  historicalPatterns: text("historical_patterns"),
-  timeframe: varchar("timeframe", { length: 20 }),
-  severity: varchar("severity", { length: 10 }),
-  analyzedByModel: varchar("analyzed_by_model", { length: 50 }).notNull(),
-  cachedUntil: timestamp("cached_until", { withTimezone: true }).notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [
-  index("analysis_article_idx").on(table.articleId),
-  index("analysis_sentiment_idx").on(table.sentimentLabel),
-]);
+export const newsAnalysis = pgTable(
+  "news_analysis",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    articleId: uuid("article_id")
+      .notNull()
+      .references(() => newsArticles.id, { onDelete: "cascade" })
+      .unique(),
+    sentimentScore: real("sentiment_score").notNull(),
+    sentimentLabel: varchar("sentiment_label", { length: 10 }).notNull(),
+    confidence: real("confidence").notNull(),
+    impactSummary: text("impact_summary"),
+    affectedAssets: jsonb("affected_assets").notNull().default([]),
+    historicalPatterns: text("historical_patterns"),
+    timeframe: varchar("timeframe", { length: 20 }),
+    severity: varchar("severity", { length: 10 }),
+    analyzedByModel: varchar("analyzed_by_model", { length: 50 }).notNull(),
+    cachedUntil: timestamp("cached_until", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("analysis_article_idx").on(table.articleId),
+    index("analysis_sentiment_idx").on(table.sentimentLabel),
+  ],
+);
 
-export const newsArticleAssets = pgTable("news_article_assets", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  articleId: uuid("article_id").notNull().references(() => newsArticles.id, { onDelete: "cascade" }),
-  symbol: varchar("symbol", { length: 20 }).notNull(),
-}, (table) => [
-  index("naa_article_idx").on(table.articleId),
-  index("naa_symbol_idx").on(table.symbol),
-]);
+export const newsArticleAssets = pgTable(
+  "news_article_assets",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    articleId: uuid("article_id")
+      .notNull()
+      .references(() => newsArticles.id, { onDelete: "cascade" }),
+    symbol: varchar("symbol", { length: 20 }).notNull(),
+  },
+  (table) => [
+    index("naa_article_idx").on(table.articleId),
+    index("naa_symbol_idx").on(table.symbol),
+  ],
+);
 ```
 
 - [ ] **Step 7: Create schema — alerts**
 
 ```typescript
 // packages/db/src/schema/alerts.ts
-import { pgTable, uuid, text, varchar, integer, boolean, timestamp, jsonb, index } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  uuid,
+  text,
+  varchar,
+  integer,
+  boolean,
+  timestamp,
+  jsonb,
+  index,
+} from "drizzle-orm/pg-core";
 
-export const alertRules = pgTable("alert_rules", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: uuid("user_id").notNull(),
-  name: text("name").notNull(),
-  conditions: jsonb("conditions").notNull(),
-  channels: jsonb("channels").notNull(),
-  cooldownMinutes: integer("cooldown_minutes").notNull().default(30),
-  isActive: boolean("is_active").notNull().default(true),
-  expiresAt: timestamp("expires_at", { withTimezone: true }),
-  lastTriggeredAt: timestamp("last_triggered_at", { withTimezone: true }),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [
-  index("alerts_user_idx").on(table.userId),
-  index("alerts_active_idx").on(table.isActive),
-]);
+export const alertRules = pgTable(
+  "alert_rules",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull(),
+    name: text("name").notNull(),
+    conditions: jsonb("conditions").notNull(),
+    channels: jsonb("channels").notNull(),
+    cooldownMinutes: integer("cooldown_minutes").notNull().default(30),
+    isActive: boolean("is_active").notNull().default(true),
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
+    lastTriggeredAt: timestamp("last_triggered_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("alerts_user_idx").on(table.userId),
+    index("alerts_active_idx").on(table.isActive),
+  ],
+);
 
-export const alertHistory = pgTable("alert_history", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  ruleId: uuid("rule_id").notNull().references(() => alertRules.id, { onDelete: "cascade" }),
-  triggeredAt: timestamp("triggered_at", { withTimezone: true }).notNull().defaultNow(),
-  triggerData: jsonb("trigger_data").notNull(),
-  notificationStatus: jsonb("notification_status").notNull(),
-}, (table) => [
-  index("alert_history_rule_idx").on(table.ruleId),
-  index("alert_history_ts_idx").on(table.triggeredAt),
-]);
+export const alertHistory = pgTable(
+  "alert_history",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    ruleId: uuid("rule_id")
+      .notNull()
+      .references(() => alertRules.id, { onDelete: "cascade" }),
+    triggeredAt: timestamp("triggered_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    triggerData: jsonb("trigger_data").notNull(),
+    notificationStatus: jsonb("notification_status").notNull(),
+  },
+  (table) => [
+    index("alert_history_rule_idx").on(table.ruleId),
+    index("alert_history_ts_idx").on(table.triggeredAt),
+  ],
+);
 ```
 
 - [ ] **Step 8: Create schema — portfolios, dashboards, notifications**
 
 ```typescript
 // packages/db/src/schema/portfolios.ts
-import { pgTable, uuid, text, real, timestamp, index } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  uuid,
+  text,
+  real,
+  timestamp,
+  index,
+} from "drizzle-orm/pg-core";
 
-export const portfolios = pgTable("portfolios", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: uuid("user_id").notNull(),
-  name: text("name").notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [
-  index("portfolios_user_idx").on(table.userId),
-]);
+export const portfolios = pgTable(
+  "portfolios",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull(),
+    name: text("name").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index("portfolios_user_idx").on(table.userId)],
+);
 
-export const portfolioHoldings = pgTable("portfolio_holdings", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  portfolioId: uuid("portfolio_id").notNull().references(() => portfolios.id, { onDelete: "cascade" }),
-  symbol: varchar("symbol", { length: 20 }).notNull(),
-  quantity: real("quantity").notNull(),
-  avgBuyPrice: real("avg_buy_price").notNull(),
-  addedAt: timestamp("added_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [
-  index("holdings_portfolio_idx").on(table.portfolioId),
-]);
+export const portfolioHoldings = pgTable(
+  "portfolio_holdings",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    portfolioId: uuid("portfolio_id")
+      .notNull()
+      .references(() => portfolios.id, { onDelete: "cascade" }),
+    symbol: varchar("symbol", { length: 20 }).notNull(),
+    quantity: real("quantity").notNull(),
+    avgBuyPrice: real("avg_buy_price").notNull(),
+    addedAt: timestamp("added_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index("holdings_portfolio_idx").on(table.portfolioId)],
+);
 ```
 
 ```typescript
 // packages/db/src/schema/dashboards.ts
-import { pgTable, uuid, text, boolean, jsonb, timestamp, index } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  uuid,
+  text,
+  boolean,
+  jsonb,
+  timestamp,
+  index,
+} from "drizzle-orm/pg-core";
 
-export const dashboardLayouts = pgTable("dashboard_layouts", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: uuid("user_id").notNull(),
-  name: text("name").notNull(),
-  widgets: jsonb("widgets").notNull(),
-  isActive: boolean("is_active").notNull().default(false),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [
-  index("layouts_user_idx").on(table.userId),
-]);
+export const dashboardLayouts = pgTable(
+  "dashboard_layouts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull(),
+    name: text("name").notNull(),
+    widgets: jsonb("widgets").notNull(),
+    isActive: boolean("is_active").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index("layouts_user_idx").on(table.userId)],
+);
 ```
 
 ```typescript
 // packages/db/src/schema/notifications.ts
-import { pgTable, uuid, text, varchar, boolean, jsonb, timestamp, index } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  uuid,
+  text,
+  varchar,
+  boolean,
+  jsonb,
+  timestamp,
+  index,
+} from "drizzle-orm/pg-core";
 
-export const notifications = pgTable("notifications", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: uuid("user_id").notNull(),
-  type: varchar("type", { length: 30 }).notNull(),
-  severity: varchar("severity", { length: 10 }).notNull(),
-  title: text("title").notNull(),
-  body: text("body").notNull(),
-  data: jsonb("data").notNull().default({}),
-  channels: jsonb("channels").notNull(),
-  isRead: boolean("is_read").notNull().default(false),
-  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-}, (table) => [
-  index("notifications_user_idx").on(table.userId),
-  index("notifications_user_read_idx").on(table.userId, table.isRead),
-  index("notifications_created_idx").on(table.createdAt),
-]);
+export const notifications = pgTable(
+  "notifications",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull(),
+    type: varchar("type", { length: 30 }).notNull(),
+    severity: varchar("severity", { length: 10 }).notNull(),
+    title: text("title").notNull(),
+    body: text("body").notNull(),
+    data: jsonb("data").notNull().default({}),
+    channels: jsonb("channels").notNull(),
+    isRead: boolean("is_read").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("notifications_user_idx").on(table.userId),
+    index("notifications_user_read_idx").on(table.userId, table.isRead),
+    index("notifications_created_idx").on(table.createdAt),
+  ],
+);
 
 export const aiInsights = pgTable("ai_insights", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -1436,7 +1952,9 @@ export const aiInsights = pgTable("ai_insights", {
   title: text("title").notNull(),
   content: jsonb("content").notNull(),
   assetsMentioned: jsonb("assets_mentioned").notNull().default([]),
-  generatedAt: timestamp("generated_at", { withTimezone: true }).notNull().defaultNow(),
+  generatedAt: timestamp("generated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
 });
 ```
@@ -1477,6 +1995,7 @@ git commit -m "feat: add database package with full Drizzle schema for all table
 ### Task 4: Create AI Package — Claude API Client & Pipelines
 
 **Files:**
+
 - Create: `packages/ai/package.json`
 - Create: `packages/ai/tsconfig.json`
 - Create: `packages/ai/src/index.ts`
@@ -1560,7 +2079,11 @@ export async function getCachedAnalysis<T>(key: string): Promise<T | null> {
   return cached;
 }
 
-export async function setCachedAnalysis<T>(key: string, value: T, ttlSeconds: number): Promise<void> {
+export async function setCachedAnalysis<T>(
+  key: string,
+  value: T,
+  ttlSeconds: number,
+): Promise<void> {
   await getRedis().set(key, value, { ex: ttlSeconds });
 }
 ```
@@ -1725,7 +2248,8 @@ export async function analyzeSentiment(
     messages: [{ role: "user", content: prompt }],
   });
 
-  const text = response.content[0]!.type === "text" ? response.content[0].text : "";
+  const text =
+    response.content[0]!.type === "text" ? response.content[0].text : "";
   const result = JSON.parse(text) as SentimentResult;
 
   // Normalize label based on score
@@ -1745,7 +2269,9 @@ export async function analyzeSentimentBatch(
 
   // Check cache first
   for (const article of articles) {
-    const cached = await getCachedAnalysis<SentimentResult>(`sentiment:${article.id}`);
+    const cached = await getCachedAnalysis<SentimentResult>(
+      `sentiment:${article.id}`,
+    );
     if (cached) {
       results.set(article.id, cached);
     } else {
@@ -1800,16 +2326,19 @@ export async function analyzeImpact(
     messages: [{ role: "user", content: prompt }],
   });
 
-  const text = response.content[0]!.type === "text" ? response.content[0].text : "";
+  const text =
+    response.content[0]!.type === "text" ? response.content[0].text : "";
   const parsed = JSON.parse(text);
 
   const result: ImpactResult = {
     impactSummary: parsed.impact_summary,
-    affectedAssets: parsed.affected_assets.map((a: { symbol: string; impact: string; reasoning: string }) => ({
-      symbol: a.symbol,
-      impact: a.impact as "positive" | "negative" | "neutral",
-      reasoning: a.reasoning,
-    })),
+    affectedAssets: parsed.affected_assets.map(
+      (a: { symbol: string; impact: string; reasoning: string }) => ({
+        symbol: a.symbol,
+        impact: a.impact as "positive" | "negative" | "neutral",
+        reasoning: a.reasoning,
+      }),
+    ),
     timeframe: parsed.timeframe,
     severity: parsed.severity,
   };
@@ -1825,7 +2354,10 @@ export async function analyzeImpact(
 // packages/ai/src/deep-analysis.ts
 import { getAnthropicClient } from "./client.js";
 import { getCachedAnalysis, setCachedAnalysis } from "./cache.js";
-import { buildDeepAnalysisPrompt, type DeepAnalysisContext } from "./prompts/deep-analysis.js";
+import {
+  buildDeepAnalysisPrompt,
+  type DeepAnalysisContext,
+} from "./prompts/deep-analysis.js";
 
 export interface DeepAnalysisResult {
   eventSummary: string;
@@ -1865,19 +2397,22 @@ export async function analyzeDeep(
     messages: [{ role: "user", content: prompt }],
   });
 
-  const text = response.content[0]!.type === "text" ? response.content[0].text : "";
+  const text =
+    response.content[0]!.type === "text" ? response.content[0].text : "";
   const parsed = JSON.parse(text);
 
   const result: DeepAnalysisResult = {
     eventSummary: parsed.event_summary,
     historicalPatterns: parsed.historical_patterns,
-    multiAssetAnalysis: parsed.multi_asset_analysis.map((a: Record<string, unknown>) => ({
-      symbol: a.symbol as string,
-      impact: a.impact as "positive" | "negative" | "neutral",
-      magnitude: a.magnitude as number,
-      reasoning: a.reasoning as string,
-      correlationEffects: a.correlation_effects as string,
-    })),
+    multiAssetAnalysis: parsed.multi_asset_analysis.map(
+      (a: Record<string, unknown>) => ({
+        symbol: a.symbol as string,
+        impact: a.impact as "positive" | "negative" | "neutral",
+        magnitude: a.magnitude as number,
+        reasoning: a.reasoning as string,
+        correlationEffects: a.correlation_effects as string,
+      }),
+    ),
     scenarios: parsed.scenarios.map((s: Record<string, unknown>) => ({
       name: s.name as string,
       probability: s.probability as string,
@@ -1900,7 +2435,11 @@ export async function analyzeDeep(
 // packages/ai/src/index.ts
 export { getAnthropicClient } from "./client.js";
 export { getCachedAnalysis, setCachedAnalysis } from "./cache.js";
-export { analyzeSentiment, analyzeSentimentBatch, type SentimentResult } from "./sentiment.js";
+export {
+  analyzeSentiment,
+  analyzeSentimentBatch,
+  type SentimentResult,
+} from "./sentiment.js";
 export { analyzeImpact, type ImpactResult } from "./impact-analysis.js";
 export { analyzeDeep, type DeepAnalysisResult } from "./deep-analysis.js";
 ```
@@ -1928,6 +2467,7 @@ git commit -m "feat: add AI package with sentiment, impact, and deep analysis pi
 ### Task 5: Create Hono.js API App with tRPC
 
 **Files:**
+
 - Create: `apps/api/package.json`
 - Create: `apps/api/tsconfig.json`
 - Create: `apps/api/vercel.json`
@@ -2007,11 +2547,16 @@ export interface AuthUser {
   email: string;
 }
 
-export async function verifyAuth(authHeader: string | undefined): Promise<AuthUser | null> {
+export async function verifyAuth(
+  authHeader: string | undefined,
+): Promise<AuthUser | null> {
   if (!authHeader?.startsWith("Bearer ")) return null;
   const token = authHeader.slice(7);
 
-  const { data: { user }, error } = await supabase.auth.getUser(token);
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser(token);
   if (error || !user) return null;
 
   return { id: user.id, email: user.email! };
@@ -2031,14 +2576,29 @@ const redis = new Redis({
 });
 
 const rateLimiters = {
-  standard: new Ratelimit({ redis, limiter: Ratelimit.slidingWindow(60, "1 m"), prefix: "rl:std" }),
-  auth: new Ratelimit({ redis, limiter: Ratelimit.slidingWindow(10, "1 m"), prefix: "rl:auth" }),
-  ai: new Ratelimit({ redis, limiter: Ratelimit.slidingWindow(20, "1 m"), prefix: "rl:ai" }),
+  standard: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(60, "1 m"),
+    prefix: "rl:std",
+  }),
+  auth: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, "1 m"),
+    prefix: "rl:auth",
+  }),
+  ai: new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(20, "1 m"),
+    prefix: "rl:ai",
+  }),
 };
 
 export type RateLimitTier = keyof typeof rateLimiters;
 
-export async function checkRateLimit(identifier: string, tier: RateLimitTier = "standard"): Promise<{ success: boolean; remaining: number }> {
+export async function checkRateLimit(
+  identifier: string,
+  tier: RateLimitTier = "standard",
+): Promise<{ success: boolean; remaining: number }> {
   const result = await rateLimiters[tier].limit(identifier);
   return { success: result.success, remaining: result.remaining };
 }
@@ -2051,15 +2611,22 @@ export async function checkRateLimit(identifier: string, tier: RateLimitTier = "
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import { verifyAuth, type AuthUser } from "../middleware/auth.js";
-import { checkRateLimit, type RateLimitTier } from "../middleware/rate-limit.js";
+import {
+  checkRateLimit,
+  type RateLimitTier,
+} from "../middleware/rate-limit.js";
 
 export interface TRPCContext {
   user: AuthUser | null;
   headers: Headers;
 }
 
-export async function createContext(opts: { req: Request }): Promise<TRPCContext> {
-  const user = await verifyAuth(opts.req.headers.get("authorization") ?? undefined);
+export async function createContext(opts: {
+  req: Request;
+}): Promise<TRPCContext> {
+  const user = await verifyAuth(
+    opts.req.headers.get("authorization") ?? undefined,
+  );
   return { user, headers: opts.req.headers };
 }
 
@@ -2072,7 +2639,10 @@ export const publicProcedure = t.procedure;
 
 export const protectedProcedure = t.procedure.use(async ({ ctx, next }) => {
   if (!ctx.user) {
-    throw new TRPCError({ code: "UNAUTHORIZED", message: "Authentication required" });
+    throw new TRPCError({
+      code: "UNAUTHORIZED",
+      message: "Authentication required",
+    });
   }
   return next({ ctx: { ...ctx, user: ctx.user } });
 });
@@ -2081,7 +2651,10 @@ export const rateLimitedProcedure = (tier: RateLimitTier = "standard") =>
   protectedProcedure.use(async ({ ctx, next }) => {
     const { success } = await checkRateLimit(ctx.user.id, tier);
     if (!success) {
-      throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Rate limit exceeded" });
+      throw new TRPCError({
+        code: "TOO_MANY_REQUESTS",
+        message: "Rate limit exceeded",
+      });
     }
     return next({ ctx });
   });
@@ -2109,29 +2682,46 @@ export const assetsRouter = router({
     if (input.type) conditions.push(eq(assets.type, input.type));
 
     const results = await db
-      .select({ symbol: assets.symbol, name: assets.name, type: assets.type, exchange: assets.exchange })
+      .select({
+        symbol: assets.symbol,
+        name: assets.name,
+        type: assets.type,
+        exchange: assets.exchange,
+      })
       .from(assets)
       .where(or(...conditions))
       .limit(input.limit);
     return results;
   }),
 
-  getBySymbol: publicProcedure.input(z.object({ symbol: z.string() })).query(async ({ input }) => {
-    const [result] = await db.select().from(assets).where(eq(assets.symbol, input.symbol)).limit(1);
-    return result ?? null;
-  }),
+  getBySymbol: publicProcedure
+    .input(z.object({ symbol: z.string() }))
+    .query(async ({ input }) => {
+      const [result] = await db
+        .select()
+        .from(assets)
+        .where(eq(assets.symbol, input.symbol))
+        .limit(1);
+      return result ?? null;
+    }),
 
-  trending: publicProcedure.input(z.object({ type: z.string().optional(), limit: z.number().default(20) })).query(async ({ input }) => {
-    // Returns assets sorted by absolute change percentage from Redis cached prices
-    // For now, return top assets by type
-    const query = db.select().from(assets).limit(input.limit);
-    if (input.type) return query.where(eq(assets.type, input.type));
-    return query;
-  }),
+  trending: publicProcedure
+    .input(
+      z.object({ type: z.string().optional(), limit: z.number().default(20) }),
+    )
+    .query(async ({ input }) => {
+      // Returns assets sorted by absolute change percentage from Redis cached prices
+      // For now, return top assets by type
+      const query = db.select().from(assets).limit(input.limit);
+      if (input.type) return query.where(eq(assets.type, input.type));
+      return query;
+    }),
 
-  bySector: publicProcedure.input(z.object({ sector: z.string() })).query(async ({ input }) => {
-    return db.select().from(assets).where(eq(assets.sector, input.sector));
-  }),
+  bySector: publicProcedure
+    .input(z.object({ sector: z.string() }))
+    .query(async ({ input }) => {
+      return db.select().from(assets).where(eq(assets.sector, input.sector));
+    }),
 });
 ```
 
@@ -2145,48 +2735,97 @@ import { eq, and, asc } from "drizzle-orm";
 
 export const watchlistsRouter = router({
   list: protectedProcedure.query(async ({ ctx }) => {
-    return db.select().from(watchlists).where(eq(watchlists.userId, ctx.user.id)).orderBy(asc(watchlists.sortOrder));
+    return db
+      .select()
+      .from(watchlists)
+      .where(eq(watchlists.userId, ctx.user.id))
+      .orderBy(asc(watchlists.sortOrder));
   }),
 
-  getWithItems: protectedProcedure.input(z.object({ id: z.string().uuid() })).query(async ({ ctx, input }) => {
-    const [wl] = await db.select().from(watchlists).where(and(eq(watchlists.id, input.id), eq(watchlists.userId, ctx.user.id)));
-    if (!wl) return null;
-    const items = await db.select().from(watchlistItems).where(eq(watchlistItems.watchlistId, input.id)).orderBy(asc(watchlistItems.sortOrder));
-    return { ...wl, items };
-  }),
+  getWithItems: protectedProcedure
+    .input(z.object({ id: z.string().uuid() }))
+    .query(async ({ ctx, input }) => {
+      const [wl] = await db
+        .select()
+        .from(watchlists)
+        .where(
+          and(eq(watchlists.id, input.id), eq(watchlists.userId, ctx.user.id)),
+        );
+      if (!wl) return null;
+      const items = await db
+        .select()
+        .from(watchlistItems)
+        .where(eq(watchlistItems.watchlistId, input.id))
+        .orderBy(asc(watchlistItems.sortOrder));
+      return { ...wl, items };
+    }),
 
-  create: protectedProcedure.input(z.object({ name: z.string().min(1).max(100) })).mutation(async ({ ctx, input }) => {
-    const [wl] = await db.insert(watchlists).values({ userId: ctx.user.id, name: input.name }).returning();
-    return wl;
-  }),
+  create: protectedProcedure
+    .input(z.object({ name: z.string().min(1).max(100) }))
+    .mutation(async ({ ctx, input }) => {
+      const [wl] = await db
+        .insert(watchlists)
+        .values({ userId: ctx.user.id, name: input.name })
+        .returning();
+      return wl;
+    }),
 
-  delete: protectedProcedure.input(z.object({ id: z.string().uuid() })).mutation(async ({ ctx, input }) => {
-    await db.delete(watchlists).where(and(eq(watchlists.id, input.id), eq(watchlists.userId, ctx.user.id)));
-    return { success: true };
-  }),
+  delete: protectedProcedure
+    .input(z.object({ id: z.string().uuid() }))
+    .mutation(async ({ ctx, input }) => {
+      await db
+        .delete(watchlists)
+        .where(
+          and(eq(watchlists.id, input.id), eq(watchlists.userId, ctx.user.id)),
+        );
+      return { success: true };
+    }),
 
-  addItem: protectedProcedure.input(z.object({ watchlistId: z.string().uuid(), symbol: z.string(), assetType: z.string() })).mutation(async ({ input }) => {
-    const [item] = await db.insert(watchlistItems).values({
-      watchlistId: input.watchlistId,
-      symbol: input.symbol,
-      assetType: input.assetType,
-    }).returning();
-    return item;
-  }),
+  addItem: protectedProcedure
+    .input(
+      z.object({
+        watchlistId: z.string().uuid(),
+        symbol: z.string(),
+        assetType: z.string(),
+      }),
+    )
+    .mutation(async ({ input }) => {
+      const [item] = await db
+        .insert(watchlistItems)
+        .values({
+          watchlistId: input.watchlistId,
+          symbol: input.symbol,
+          assetType: input.assetType,
+        })
+        .returning();
+      return item;
+    }),
 
-  removeItem: protectedProcedure.input(z.object({ id: z.string().uuid() })).mutation(async ({ input }) => {
-    await db.delete(watchlistItems).where(eq(watchlistItems.id, input.id));
-    return { success: true };
-  }),
+  removeItem: protectedProcedure
+    .input(z.object({ id: z.string().uuid() }))
+    .mutation(async ({ input }) => {
+      await db.delete(watchlistItems).where(eq(watchlistItems.id, input.id));
+      return { success: true };
+    }),
 
-  reorderItems: protectedProcedure.input(z.object({ watchlistId: z.string().uuid(), itemIds: z.array(z.string().uuid()) })).mutation(async ({ input }) => {
-    await Promise.all(
-      input.itemIds.map((id, index) =>
-        db.update(watchlistItems).set({ sortOrder: index }).where(eq(watchlistItems.id, id))
-      )
-    );
-    return { success: true };
-  }),
+  reorderItems: protectedProcedure
+    .input(
+      z.object({
+        watchlistId: z.string().uuid(),
+        itemIds: z.array(z.string().uuid()),
+      }),
+    )
+    .mutation(async ({ input }) => {
+      await Promise.all(
+        input.itemIds.map((id, index) =>
+          db
+            .update(watchlistItems)
+            .set({ sortOrder: index })
+            .where(eq(watchlistItems.id, id)),
+        ),
+      );
+      return { success: true };
+    }),
 });
 ```
 
@@ -2195,7 +2834,11 @@ export const watchlistsRouter = router({
 import { z } from "zod";
 import { publicProcedure, router } from "../init.js";
 import { db } from "@marketpulse/db";
-import { newsArticles, newsAnalysis, newsArticleAssets } from "@marketpulse/db/schema";
+import {
+  newsArticles,
+  newsAnalysis,
+  newsArticleAssets,
+} from "@marketpulse/db/schema";
 import { eq, desc, and, inArray, sql } from "drizzle-orm";
 import { newsFilterSchema } from "@marketpulse/shared";
 
@@ -2234,25 +2877,27 @@ export const newsRouter = router({
     }));
   }),
 
-  getBySymbol: publicProcedure.input(z.object({ symbol: z.string(), limit: z.number().default(20) })).query(async ({ input }) => {
-    const articleIds = await db
-      .select({ articleId: newsArticleAssets.articleId })
-      .from(newsArticleAssets)
-      .where(eq(newsArticleAssets.symbol, input.symbol));
+  getBySymbol: publicProcedure
+    .input(z.object({ symbol: z.string(), limit: z.number().default(20) }))
+    .query(async ({ input }) => {
+      const articleIds = await db
+        .select({ articleId: newsArticleAssets.articleId })
+        .from(newsArticleAssets)
+        .where(eq(newsArticleAssets.symbol, input.symbol));
 
-    if (articleIds.length === 0) return [];
+      if (articleIds.length === 0) return [];
 
-    const ids = articleIds.map((a) => a.articleId);
-    const results = await db
-      .select({ article: newsArticles, analysis: newsAnalysis })
-      .from(newsArticles)
-      .leftJoin(newsAnalysis, eq(newsArticles.id, newsAnalysis.articleId))
-      .where(inArray(newsArticles.id, ids))
-      .orderBy(desc(newsArticles.publishedAt))
-      .limit(input.limit);
+      const ids = articleIds.map((a) => a.articleId);
+      const results = await db
+        .select({ article: newsArticles, analysis: newsAnalysis })
+        .from(newsArticles)
+        .leftJoin(newsAnalysis, eq(newsArticles.id, newsAnalysis.articleId))
+        .where(inArray(newsArticles.id, ids))
+        .orderBy(desc(newsArticles.publishedAt))
+        .limit(input.limit);
 
-    return results.map((r) => ({ ...r.article, analysis: r.analysis }));
-  }),
+      return results.map((r) => ({ ...r.article, analysis: r.analysis }));
+    }),
 });
 ```
 
@@ -2263,50 +2908,94 @@ import { protectedProcedure, router } from "../init.js";
 import { db } from "@marketpulse/db";
 import { alertRules, alertHistory } from "@marketpulse/db/schema";
 import { eq, and, desc } from "drizzle-orm";
-import { createAlertRuleSchema, updateAlertRuleSchema } from "@marketpulse/shared";
+import {
+  createAlertRuleSchema,
+  updateAlertRuleSchema,
+} from "@marketpulse/shared";
 
 export const alertsRouter = router({
   list: protectedProcedure.query(async ({ ctx }) => {
-    return db.select().from(alertRules).where(eq(alertRules.userId, ctx.user.id)).orderBy(desc(alertRules.createdAt));
+    return db
+      .select()
+      .from(alertRules)
+      .where(eq(alertRules.userId, ctx.user.id))
+      .orderBy(desc(alertRules.createdAt));
   }),
 
-  create: protectedProcedure.input(createAlertRuleSchema).mutation(async ({ ctx, input }) => {
-    const [rule] = await db.insert(alertRules).values({
-      userId: ctx.user.id,
-      name: input.name,
-      conditions: input.conditions,
-      channels: input.channels,
-      cooldownMinutes: input.cooldownMinutes,
-      expiresAt: input.expiresAt ? new Date(input.expiresAt) : null,
-    }).returning();
-    return rule;
-  }),
+  create: protectedProcedure
+    .input(createAlertRuleSchema)
+    .mutation(async ({ ctx, input }) => {
+      const [rule] = await db
+        .insert(alertRules)
+        .values({
+          userId: ctx.user.id,
+          name: input.name,
+          conditions: input.conditions,
+          channels: input.channels,
+          cooldownMinutes: input.cooldownMinutes,
+          expiresAt: input.expiresAt ? new Date(input.expiresAt) : null,
+        })
+        .returning();
+      return rule;
+    }),
 
-  update: protectedProcedure.input(z.object({ id: z.string().uuid() }).merge(updateAlertRuleSchema)).mutation(async ({ ctx, input }) => {
-    const { id, ...updates } = input;
-    const [rule] = await db.update(alertRules).set({
-      ...updates,
-      updatedAt: new Date(),
-    }).where(and(eq(alertRules.id, id), eq(alertRules.userId, ctx.user.id))).returning();
-    return rule;
-  }),
+  update: protectedProcedure
+    .input(z.object({ id: z.string().uuid() }).merge(updateAlertRuleSchema))
+    .mutation(async ({ ctx, input }) => {
+      const { id, ...updates } = input;
+      const [rule] = await db
+        .update(alertRules)
+        .set({
+          ...updates,
+          updatedAt: new Date(),
+        })
+        .where(and(eq(alertRules.id, id), eq(alertRules.userId, ctx.user.id)))
+        .returning();
+      return rule;
+    }),
 
-  delete: protectedProcedure.input(z.object({ id: z.string().uuid() })).mutation(async ({ ctx, input }) => {
-    await db.delete(alertRules).where(and(eq(alertRules.id, input.id), eq(alertRules.userId, ctx.user.id)));
-    return { success: true };
-  }),
+  delete: protectedProcedure
+    .input(z.object({ id: z.string().uuid() }))
+    .mutation(async ({ ctx, input }) => {
+      await db
+        .delete(alertRules)
+        .where(
+          and(eq(alertRules.id, input.id), eq(alertRules.userId, ctx.user.id)),
+        );
+      return { success: true };
+    }),
 
-  history: protectedProcedure.input(z.object({ ruleId: z.string().uuid().optional(), limit: z.number().default(50) })).query(async ({ ctx, input }) => {
-    if (input.ruleId) {
-      return db.select().from(alertHistory).where(eq(alertHistory.ruleId, input.ruleId)).orderBy(desc(alertHistory.triggeredAt)).limit(input.limit);
-    }
-    // Get all history for user's rules
-    const userRules = await db.select({ id: alertRules.id }).from(alertRules).where(eq(alertRules.userId, ctx.user.id));
-    const ruleIds = userRules.map((r) => r.id);
-    if (ruleIds.length === 0) return [];
-    const { inArray } = await import("drizzle-orm");
-    return db.select().from(alertHistory).where(inArray(alertHistory.ruleId, ruleIds)).orderBy(desc(alertHistory.triggeredAt)).limit(input.limit);
-  }),
+  history: protectedProcedure
+    .input(
+      z.object({
+        ruleId: z.string().uuid().optional(),
+        limit: z.number().default(50),
+      }),
+    )
+    .query(async ({ ctx, input }) => {
+      if (input.ruleId) {
+        return db
+          .select()
+          .from(alertHistory)
+          .where(eq(alertHistory.ruleId, input.ruleId))
+          .orderBy(desc(alertHistory.triggeredAt))
+          .limit(input.limit);
+      }
+      // Get all history for user's rules
+      const userRules = await db
+        .select({ id: alertRules.id })
+        .from(alertRules)
+        .where(eq(alertRules.userId, ctx.user.id));
+      const ruleIds = userRules.map((r) => r.id);
+      if (ruleIds.length === 0) return [];
+      const { inArray } = await import("drizzle-orm");
+      return db
+        .select()
+        .from(alertHistory)
+        .where(inArray(alertHistory.ruleId, ruleIds))
+        .orderBy(desc(alertHistory.triggeredAt))
+        .limit(input.limit);
+    }),
 });
 ```
 
@@ -2317,50 +3006,93 @@ import { protectedProcedure, router } from "../init.js";
 import { db } from "@marketpulse/db";
 import { portfolios, portfolioHoldings } from "@marketpulse/db/schema";
 import { eq, and } from "drizzle-orm";
-import { createPortfolioSchema, addHoldingSchema, updateHoldingSchema } from "@marketpulse/shared";
+import {
+  createPortfolioSchema,
+  addHoldingSchema,
+  updateHoldingSchema,
+} from "@marketpulse/shared";
 
 export const portfolioRouter = router({
   list: protectedProcedure.query(async ({ ctx }) => {
-    return db.select().from(portfolios).where(eq(portfolios.userId, ctx.user.id));
+    return db
+      .select()
+      .from(portfolios)
+      .where(eq(portfolios.userId, ctx.user.id));
   }),
 
-  getWithHoldings: protectedProcedure.input(z.object({ id: z.string().uuid() })).query(async ({ ctx, input }) => {
-    const [portfolio] = await db.select().from(portfolios).where(and(eq(portfolios.id, input.id), eq(portfolios.userId, ctx.user.id)));
-    if (!portfolio) return null;
-    const holdings = await db.select().from(portfolioHoldings).where(eq(portfolioHoldings.portfolioId, input.id));
-    return { ...portfolio, holdings };
-  }),
+  getWithHoldings: protectedProcedure
+    .input(z.object({ id: z.string().uuid() }))
+    .query(async ({ ctx, input }) => {
+      const [portfolio] = await db
+        .select()
+        .from(portfolios)
+        .where(
+          and(eq(portfolios.id, input.id), eq(portfolios.userId, ctx.user.id)),
+        );
+      if (!portfolio) return null;
+      const holdings = await db
+        .select()
+        .from(portfolioHoldings)
+        .where(eq(portfolioHoldings.portfolioId, input.id));
+      return { ...portfolio, holdings };
+    }),
 
-  create: protectedProcedure.input(createPortfolioSchema).mutation(async ({ ctx, input }) => {
-    const [p] = await db.insert(portfolios).values({ userId: ctx.user.id, name: input.name }).returning();
-    return p;
-  }),
+  create: protectedProcedure
+    .input(createPortfolioSchema)
+    .mutation(async ({ ctx, input }) => {
+      const [p] = await db
+        .insert(portfolios)
+        .values({ userId: ctx.user.id, name: input.name })
+        .returning();
+      return p;
+    }),
 
-  delete: protectedProcedure.input(z.object({ id: z.string().uuid() })).mutation(async ({ ctx, input }) => {
-    await db.delete(portfolios).where(and(eq(portfolios.id, input.id), eq(portfolios.userId, ctx.user.id)));
-    return { success: true };
-  }),
+  delete: protectedProcedure
+    .input(z.object({ id: z.string().uuid() }))
+    .mutation(async ({ ctx, input }) => {
+      await db
+        .delete(portfolios)
+        .where(
+          and(eq(portfolios.id, input.id), eq(portfolios.userId, ctx.user.id)),
+        );
+      return { success: true };
+    }),
 
-  addHolding: protectedProcedure.input(z.object({ portfolioId: z.string().uuid() }).merge(addHoldingSchema)).mutation(async ({ input }) => {
-    const [h] = await db.insert(portfolioHoldings).values({
-      portfolioId: input.portfolioId,
-      symbol: input.symbol,
-      quantity: input.quantity,
-      avgBuyPrice: input.avgBuyPrice,
-    }).returning();
-    return h;
-  }),
+  addHolding: protectedProcedure
+    .input(z.object({ portfolioId: z.string().uuid() }).merge(addHoldingSchema))
+    .mutation(async ({ input }) => {
+      const [h] = await db
+        .insert(portfolioHoldings)
+        .values({
+          portfolioId: input.portfolioId,
+          symbol: input.symbol,
+          quantity: input.quantity,
+          avgBuyPrice: input.avgBuyPrice,
+        })
+        .returning();
+      return h;
+    }),
 
-  updateHolding: protectedProcedure.input(z.object({ id: z.string().uuid() }).merge(updateHoldingSchema)).mutation(async ({ input }) => {
-    const { id, ...updates } = input;
-    const [h] = await db.update(portfolioHoldings).set(updates).where(eq(portfolioHoldings.id, id)).returning();
-    return h;
-  }),
+  updateHolding: protectedProcedure
+    .input(z.object({ id: z.string().uuid() }).merge(updateHoldingSchema))
+    .mutation(async ({ input }) => {
+      const { id, ...updates } = input;
+      const [h] = await db
+        .update(portfolioHoldings)
+        .set(updates)
+        .where(eq(portfolioHoldings.id, id))
+        .returning();
+      return h;
+    }),
 
-  removeHolding: protectedProcedure.input(z.object({ id: z.string().uuid() })).mutation(async ({ input }) => {
-    await db.delete(portfolioHoldings).where(eq(portfolioHoldings.id, input.id));
-    return { success: true };
-  }),
+  removeHolding: protectedProcedure
+    .input(z.object({ id: z.string().uuid() }))
+    .mutation(async ({ input }) => {
+      await db
+        .delete(portfolioHoldings)
+        .where(eq(portfolioHoldings.id, input.id));
+      return { success: true };
+    }),
 });
 ```
 
@@ -2371,50 +3103,97 @@ import { protectedProcedure, router } from "../init.js";
 import { db } from "@marketpulse/db";
 import { dashboardLayouts } from "@marketpulse/db/schema";
 import { eq, and } from "drizzle-orm";
-import { saveDashboardLayoutSchema, LAYOUT_TEMPLATES, type LayoutTemplate } from "@marketpulse/shared";
+import {
+  saveDashboardLayoutSchema,
+  LAYOUT_TEMPLATES,
+  type LayoutTemplate,
+} from "@marketpulse/shared";
 import { randomUUID } from "crypto";
 
 export const dashboardRouter = router({
   getLayouts: protectedProcedure.query(async ({ ctx }) => {
-    return db.select().from(dashboardLayouts).where(eq(dashboardLayouts.userId, ctx.user.id));
+    return db
+      .select()
+      .from(dashboardLayouts)
+      .where(eq(dashboardLayouts.userId, ctx.user.id));
   }),
 
   getActive: protectedProcedure.query(async ({ ctx }) => {
-    const [layout] = await db.select().from(dashboardLayouts)
-      .where(and(eq(dashboardLayouts.userId, ctx.user.id), eq(dashboardLayouts.isActive, true)))
+    const [layout] = await db
+      .select()
+      .from(dashboardLayouts)
+      .where(
+        and(
+          eq(dashboardLayouts.userId, ctx.user.id),
+          eq(dashboardLayouts.isActive, true),
+        ),
+      )
       .limit(1);
     return layout ?? null;
   }),
 
-  save: protectedProcedure.input(saveDashboardLayoutSchema).mutation(async ({ ctx, input }) => {
-    // Deactivate all other layouts
-    if (input.isActive) {
-      await db.update(dashboardLayouts).set({ isActive: false }).where(eq(dashboardLayouts.userId, ctx.user.id));
-    }
-    const [layout] = await db.insert(dashboardLayouts).values({
-      userId: ctx.user.id,
-      name: input.name,
-      widgets: input.widgets,
-      isActive: input.isActive,
-    }).returning();
-    return layout;
-  }),
+  save: protectedProcedure
+    .input(saveDashboardLayoutSchema)
+    .mutation(async ({ ctx, input }) => {
+      // Deactivate all other layouts
+      if (input.isActive) {
+        await db
+          .update(dashboardLayouts)
+          .set({ isActive: false })
+          .where(eq(dashboardLayouts.userId, ctx.user.id));
+      }
+      const [layout] = await db
+        .insert(dashboardLayouts)
+        .values({
+          userId: ctx.user.id,
+          name: input.name,
+          widgets: input.widgets,
+          isActive: input.isActive,
+        })
+        .returning();
+      return layout;
+    }),
 
-  update: protectedProcedure.input(z.object({ id: z.string().uuid() }).merge(saveDashboardLayoutSchema.partial())).mutation(async ({ ctx, input }) => {
-    const { id, ...updates } = input;
-    if (updates.isActive) {
-      await db.update(dashboardLayouts).set({ isActive: false }).where(eq(dashboardLayouts.userId, ctx.user.id));
-    }
-    const [layout] = await db.update(dashboardLayouts).set({ ...updates, updatedAt: new Date() })
-      .where(and(eq(dashboardLayouts.id, id), eq(dashboardLayouts.userId, ctx.user.id)))
-      .returning();
-    return layout;
-  }),
+  update: protectedProcedure
+    .input(
+      z
+        .object({ id: z.string().uuid() })
+        .merge(saveDashboardLayoutSchema.partial()),
+    )
+    .mutation(async ({ ctx, input }) => {
+      const { id, ...updates } = input;
+      if (updates.isActive) {
+        await db
+          .update(dashboardLayouts)
+          .set({ isActive: false })
+          .where(eq(dashboardLayouts.userId, ctx.user.id));
+      }
+      const [layout] = await db
+        .update(dashboardLayouts)
+        .set({ ...updates, updatedAt: new Date() })
+        .where(
+          and(
+            eq(dashboardLayouts.id, id),
+            eq(dashboardLayouts.userId, ctx.user.id),
+          ),
+        )
+        .returning();
+      return layout;
+    }),
 
-  delete: protectedProcedure.input(z.object({ id: z.string().uuid() })).mutation(async ({ ctx, input }) => {
-    await db.delete(dashboardLayouts).where(and(eq(dashboardLayouts.id, input.id), eq(dashboardLayouts.userId, ctx.user.id)));
-    return { success: true };
-  }),
+  delete: protectedProcedure
+    .input(z.object({ id: z.string().uuid() }))
+    .mutation(async ({ ctx, input }) => {
+      await db
+        .delete(dashboardLayouts)
+        .where(
+          and(
+            eq(dashboardLayouts.id, input.id),
+            eq(dashboardLayouts.userId, ctx.user.id),
+          ),
+        );
+      return { success: true };
+    }),
 
   getTemplates: protectedProcedure.query(() => {
     return Object.entries(LAYOUT_TEMPLATES).map(([key, template]) => ({
@@ -2424,21 +3203,29 @@ export const dashboardRouter = router({
     }));
   }),
 
-  applyTemplate: protectedProcedure.input(z.object({ template: z.string() })).mutation(async ({ ctx, input }) => {
-    const template = LAYOUT_TEMPLATES[input.template as LayoutTemplate];
-    if (!template) throw new Error("Invalid template");
+  applyTemplate: protectedProcedure
+    .input(z.object({ template: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      const template = LAYOUT_TEMPLATES[input.template as LayoutTemplate];
+      if (!template) throw new Error("Invalid template");
 
-    await db.update(dashboardLayouts).set({ isActive: false }).where(eq(dashboardLayouts.userId, ctx.user.id));
+      await db
+        .update(dashboardLayouts)
+        .set({ isActive: false })
+        .where(eq(dashboardLayouts.userId, ctx.user.id));
 
-    const widgets = template.widgets.map((w) => ({ ...w, id: randomUUID() }));
-    const [layout] = await db.insert(dashboardLayouts).values({
-      userId: ctx.user.id,
-      name: template.name,
-      widgets,
-      isActive: true,
-    }).returning();
-    return layout;
-  }),
+      const widgets = template.widgets.map((w) => ({ ...w, id: randomUUID() }));
+      const [layout] = await db
+        .insert(dashboardLayouts)
+        .values({
+          userId: ctx.user.id,
+          name: template.name,
+          widgets,
+          isActive: true,
+        })
+        .returning();
+      return layout;
+    }),
 });
 ```
 
@@ -2451,31 +3238,61 @@ import { aiInsights } from "@marketpulse/db/schema";
 import { eq, desc, and, gt } from "drizzle-orm";
 
 export const insightsRouter = router({
-  latest: publicProcedure.input(z.object({ type: z.string().optional(), limit: z.number().default(10) })).query(async ({ input }) => {
-    const conditions = [gt(aiInsights.expiresAt, new Date())];
-    if (input.type) conditions.push(eq(aiInsights.type, input.type));
-    return db.select().from(aiInsights).where(and(...conditions)).orderBy(desc(aiInsights.generatedAt)).limit(input.limit);
-  }),
+  latest: publicProcedure
+    .input(
+      z.object({ type: z.string().optional(), limit: z.number().default(10) }),
+    )
+    .query(async ({ input }) => {
+      const conditions = [gt(aiInsights.expiresAt, new Date())];
+      if (input.type) conditions.push(eq(aiInsights.type, input.type));
+      return db
+        .select()
+        .from(aiInsights)
+        .where(and(...conditions))
+        .orderBy(desc(aiInsights.generatedAt))
+        .limit(input.limit);
+    }),
 
   morningBriefing: publicProcedure.query(async () => {
-    const [briefing] = await db.select().from(aiInsights)
-      .where(and(eq(aiInsights.type, "morning_briefing"), gt(aiInsights.expiresAt, new Date())))
+    const [briefing] = await db
+      .select()
+      .from(aiInsights)
+      .where(
+        and(
+          eq(aiInsights.type, "morning_briefing"),
+          gt(aiInsights.expiresAt, new Date()),
+        ),
+      )
       .orderBy(desc(aiInsights.generatedAt))
       .limit(1);
     return briefing ?? null;
   }),
 
   marketClose: publicProcedure.query(async () => {
-    const [summary] = await db.select().from(aiInsights)
-      .where(and(eq(aiInsights.type, "market_close"), gt(aiInsights.expiresAt, new Date())))
+    const [summary] = await db
+      .select()
+      .from(aiInsights)
+      .where(
+        and(
+          eq(aiInsights.type, "market_close"),
+          gt(aiInsights.expiresAt, new Date()),
+        ),
+      )
       .orderBy(desc(aiInsights.generatedAt))
       .limit(1);
     return summary ?? null;
   }),
 
   weeklyReport: publicProcedure.query(async () => {
-    const [report] = await db.select().from(aiInsights)
-      .where(and(eq(aiInsights.type, "sector_rotation"), gt(aiInsights.expiresAt, new Date())))
+    const [report] = await db
+      .select()
+      .from(aiInsights)
+      .where(
+        and(
+          eq(aiInsights.type, "sector_rotation"),
+          gt(aiInsights.expiresAt, new Date()),
+        ),
+      )
       .orderBy(desc(aiInsights.generatedAt))
       .limit(1);
     return report ?? null;
@@ -2493,31 +3310,49 @@ import { eq } from "drizzle-orm";
 
 export const userRouter = router({
   getPreferences: protectedProcedure.query(async ({ ctx }) => {
-    const [prefs] = await db.select().from(userPreferences).where(eq(userPreferences.userId, ctx.user.id));
+    const [prefs] = await db
+      .select()
+      .from(userPreferences)
+      .where(eq(userPreferences.userId, ctx.user.id));
     return prefs ?? null;
   }),
 
-  updatePreferences: protectedProcedure.input(z.object({
-    theme: z.enum(["dark", "light"]).optional(),
-    timezone: z.string().optional(),
-    notificationPreferences: z.record(z.unknown()).optional(),
-  })).mutation(async ({ ctx, input }) => {
-    const existing = await db.select().from(userPreferences).where(eq(userPreferences.userId, ctx.user.id));
-    if (existing.length === 0) {
-      const [prefs] = await db.insert(userPreferences).values({
-        userId: ctx.user.id,
-        ...input,
-        updatedAt: new Date(),
-      }).returning();
+  updatePreferences: protectedProcedure
+    .input(
+      z.object({
+        theme: z.enum(["dark", "light"]).optional(),
+        timezone: z.string().optional(),
+        notificationPreferences: z.record(z.unknown()).optional(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      const existing = await db
+        .select()
+        .from(userPreferences)
+        .where(eq(userPreferences.userId, ctx.user.id));
+      if (existing.length === 0) {
+        const [prefs] = await db
+          .insert(userPreferences)
+          .values({
+            userId: ctx.user.id,
+            ...input,
+            updatedAt: new Date(),
+          })
+          .returning();
+        return prefs;
+      }
+      const [prefs] = await db
+        .update(userPreferences)
+        .set({ ...input, updatedAt: new Date() })
+        .where(eq(userPreferences.userId, ctx.user.id))
+        .returning();
       return prefs;
-    }
-    const [prefs] = await db.update(userPreferences).set({ ...input, updatedAt: new Date() })
-      .where(eq(userPreferences.userId, ctx.user.id)).returning();
-    return prefs;
-  }),
+    }),
 
   completeOnboarding: protectedProcedure.mutation(async ({ ctx }) => {
-    await db.update(userPreferences).set({ onboardingCompleted: new Date() })
+    await db
+      .update(userPreferences)
+      .set({ onboardingCompleted: new Date() })
       .where(eq(userPreferences.userId, ctx.user.id));
     return { success: true };
   }),
@@ -2540,44 +3375,65 @@ const redis = new Redis({
 });
 
 export const pricesRouter = router({
-  latest: publicProcedure.input(z.object({ symbols: z.array(z.string()).min(1).max(100) })).query(async ({ input }) => {
-    const results: Record<string, unknown> = {};
-    const pipeline = redis.pipeline();
-    for (const symbol of input.symbols) {
-      pipeline.get(`price:${symbol}`);
-    }
-    const cached = await pipeline.exec();
-    input.symbols.forEach((symbol, i) => {
-      if (cached[i]) results[symbol] = cached[i];
-    });
-    return results;
-  }),
+  latest: publicProcedure
+    .input(z.object({ symbols: z.array(z.string()).min(1).max(100) }))
+    .query(async ({ input }) => {
+      const results: Record<string, unknown> = {};
+      const pipeline = redis.pipeline();
+      for (const symbol of input.symbols) {
+        pipeline.get(`price:${symbol}`);
+      }
+      const cached = await pipeline.exec();
+      input.symbols.forEach((symbol, i) => {
+        if (cached[i]) results[symbol] = cached[i];
+      });
+      return results;
+    }),
 
-  candles: publicProcedure.input(candleRequestSchema).query(async ({ input }) => {
-    const conditions = [
-      eq(assetCandles.symbol, input.symbol),
-      eq(assetCandles.interval, input.interval),
-    ];
-    if (input.from) conditions.push(gte(assetCandles.timestamp, new Date(input.from * 1000)));
-    if (input.to) conditions.push(lte(assetCandles.timestamp, new Date(input.to * 1000)));
+  candles: publicProcedure
+    .input(candleRequestSchema)
+    .query(async ({ input }) => {
+      const conditions = [
+        eq(assetCandles.symbol, input.symbol),
+        eq(assetCandles.interval, input.interval),
+      ];
+      if (input.from)
+        conditions.push(
+          gte(assetCandles.timestamp, new Date(input.from * 1000)),
+        );
+      if (input.to)
+        conditions.push(lte(assetCandles.timestamp, new Date(input.to * 1000)));
 
-    return db.select().from(assetCandles)
-      .where(and(...conditions))
-      .orderBy(desc(assetCandles.timestamp))
-      .limit(input.limit);
-  }),
+      return db
+        .select()
+        .from(assetCandles)
+        .where(and(...conditions))
+        .orderBy(desc(assetCandles.timestamp))
+        .limit(input.limit);
+    }),
 
-  history: publicProcedure.input(z.object({
-    symbol: z.string(),
-    days: z.number().int().min(1).max(365).default(30),
-  })).query(async ({ input }) => {
-    const from = new Date();
-    from.setDate(from.getDate() - input.days);
-    return db.select().from(assetPrices)
-      .where(and(eq(assetPrices.symbol, input.symbol), gte(assetPrices.timestamp, from)))
-      .orderBy(desc(assetPrices.timestamp))
-      .limit(1000);
-  }),
+  history: publicProcedure
+    .input(
+      z.object({
+        symbol: z.string(),
+        days: z.number().int().min(1).max(365).default(30),
+      }),
+    )
+    .query(async ({ input }) => {
+      const from = new Date();
+      from.setDate(from.getDate() - input.days);
+      return db
+        .select()
+        .from(assetPrices)
+        .where(
+          and(
+            eq(assetPrices.symbol, input.symbol),
+            gte(assetPrices.timestamp, from),
+          ),
+        )
+        .orderBy(desc(assetPrices.timestamp))
+        .limit(1000);
+    }),
 });
 ```
 
@@ -2590,33 +3446,62 @@ import { notifications } from "@marketpulse/db/schema";
 import { eq, and, desc } from "drizzle-orm";
 
 export const notificationsRouter = router({
-  list: protectedProcedure.input(z.object({
-    unreadOnly: z.boolean().default(false),
-    limit: z.number().default(50),
-  })).query(async ({ ctx, input }) => {
-    const conditions = [eq(notifications.userId, ctx.user.id)];
-    if (input.unreadOnly) conditions.push(eq(notifications.isRead, false));
-    return db.select().from(notifications)
-      .where(and(...conditions))
-      .orderBy(desc(notifications.createdAt))
-      .limit(input.limit);
-  }),
+  list: protectedProcedure
+    .input(
+      z.object({
+        unreadOnly: z.boolean().default(false),
+        limit: z.number().default(50),
+      }),
+    )
+    .query(async ({ ctx, input }) => {
+      const conditions = [eq(notifications.userId, ctx.user.id)];
+      if (input.unreadOnly) conditions.push(eq(notifications.isRead, false));
+      return db
+        .select()
+        .from(notifications)
+        .where(and(...conditions))
+        .orderBy(desc(notifications.createdAt))
+        .limit(input.limit);
+    }),
 
   unreadCount: protectedProcedure.query(async ({ ctx }) => {
-    const result = await db.select().from(notifications)
-      .where(and(eq(notifications.userId, ctx.user.id), eq(notifications.isRead, false)));
+    const result = await db
+      .select()
+      .from(notifications)
+      .where(
+        and(
+          eq(notifications.userId, ctx.user.id),
+          eq(notifications.isRead, false),
+        ),
+      );
     return { count: result.length };
   }),
 
-  markRead: protectedProcedure.input(z.object({ id: z.string().uuid() })).mutation(async ({ ctx, input }) => {
-    await db.update(notifications).set({ isRead: true })
-      .where(and(eq(notifications.id, input.id), eq(notifications.userId, ctx.user.id)));
-    return { success: true };
-  }),
+  markRead: protectedProcedure
+    .input(z.object({ id: z.string().uuid() }))
+    .mutation(async ({ ctx, input }) => {
+      await db
+        .update(notifications)
+        .set({ isRead: true })
+        .where(
+          and(
+            eq(notifications.id, input.id),
+            eq(notifications.userId, ctx.user.id),
+          ),
+        );
+      return { success: true };
+    }),
 
   markAllRead: protectedProcedure.mutation(async ({ ctx }) => {
-    await db.update(notifications).set({ isRead: true })
-      .where(and(eq(notifications.userId, ctx.user.id), eq(notifications.isRead, false)));
+    await db
+      .update(notifications)
+      .set({ isRead: true })
+      .where(
+        and(
+          eq(notifications.userId, ctx.user.id),
+          eq(notifications.isRead, false),
+        ),
+      );
     return { success: true };
   }),
 });
@@ -2631,37 +3516,64 @@ import { assets, newsArticles, aiInsights } from "@marketpulse/db/schema";
 import { sql, or, like, desc } from "drizzle-orm";
 
 export const searchRouter = router({
-  global: publicProcedure.input(z.object({ query: z.string().min(1).max(100), limit: z.number().default(20) })).query(async ({ input }) => {
-    const q = input.query.toLowerCase();
+  global: publicProcedure
+    .input(
+      z.object({
+        query: z.string().min(1).max(100),
+        limit: z.number().default(20),
+      }),
+    )
+    .query(async ({ input }) => {
+      const q = input.query.toLowerCase();
 
-    const [assetResults, newsResults, insightResults] = await Promise.all([
-      db.select({ symbol: assets.symbol, name: assets.name, type: assets.type, exchange: assets.exchange })
-        .from(assets)
-        .where(or(
-          like(sql`LOWER(${assets.symbol})`, `%${q}%`),
-          like(sql`LOWER(${assets.name})`, `%${q}%`),
-        ))
-        .limit(input.limit),
+      const [assetResults, newsResults, insightResults] = await Promise.all([
+        db
+          .select({
+            symbol: assets.symbol,
+            name: assets.name,
+            type: assets.type,
+            exchange: assets.exchange,
+          })
+          .from(assets)
+          .where(
+            or(
+              like(sql`LOWER(${assets.symbol})`, `%${q}%`),
+              like(sql`LOWER(${assets.name})`, `%${q}%`),
+            ),
+          )
+          .limit(input.limit),
 
-      db.select({ id: newsArticles.id, title: newsArticles.title, source: newsArticles.source, publishedAt: newsArticles.publishedAt })
-        .from(newsArticles)
-        .where(like(sql`LOWER(${newsArticles.title})`, `%${q}%`))
-        .orderBy(desc(newsArticles.publishedAt))
-        .limit(input.limit),
+        db
+          .select({
+            id: newsArticles.id,
+            title: newsArticles.title,
+            source: newsArticles.source,
+            publishedAt: newsArticles.publishedAt,
+          })
+          .from(newsArticles)
+          .where(like(sql`LOWER(${newsArticles.title})`, `%${q}%`))
+          .orderBy(desc(newsArticles.publishedAt))
+          .limit(input.limit),
 
-      db.select({ id: aiInsights.id, type: aiInsights.type, title: aiInsights.title, generatedAt: aiInsights.generatedAt })
-        .from(aiInsights)
-        .where(like(sql`LOWER(${aiInsights.title})`, `%${q}%`))
-        .orderBy(desc(aiInsights.generatedAt))
-        .limit(5),
-    ]);
+        db
+          .select({
+            id: aiInsights.id,
+            type: aiInsights.type,
+            title: aiInsights.title,
+            generatedAt: aiInsights.generatedAt,
+          })
+          .from(aiInsights)
+          .where(like(sql`LOWER(${aiInsights.title})`, `%${q}%`))
+          .orderBy(desc(aiInsights.generatedAt))
+          .limit(5),
+      ]);
 
-    return {
-      assets: assetResults,
-      news: newsResults,
-      insights: insightResults,
-    };
-  }),
+      return {
+        assets: assetResults,
+        news: newsResults,
+        insights: insightResults,
+      };
+    }),
 });
 ```
 
@@ -2711,15 +3623,21 @@ import { createContext } from "./trpc/init.js";
 
 const app = new Hono();
 
-app.use("*", cors({
-  origin: [process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"],
-  credentials: true,
-}));
+app.use(
+  "*",
+  cors({
+    origin: [process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"],
+    credentials: true,
+  }),
+);
 
-app.use("/trpc/*", trpcServer({
-  router: appRouter,
-  createContext: (_opts, c) => createContext({ req: c.req.raw }),
-}));
+app.use(
+  "/trpc/*",
+  trpcServer({
+    router: appRouter,
+    createContext: (_opts, c) => createContext({ req: c.req.raw }),
+  }),
+);
 
 app.get("/health", (c) => c.json({ status: "ok", timestamp: Date.now() }));
 
@@ -2745,6 +3663,7 @@ git commit -m "feat: add Hono API app with complete tRPC router for all 12 domai
 ### Task 6: Create Bun Real-Time Server
 
 **Files:**
+
 - Create: `apps/realtime/package.json`
 - Create: `apps/realtime/tsconfig.json`
 - Create: `apps/realtime/Dockerfile`
@@ -2824,7 +3743,11 @@ export function getRedis(): Redis {
   return redis;
 }
 
-export async function setPrice(symbol: string, data: unknown, ttl: number = 60): Promise<void> {
+export async function setPrice(
+  symbol: string,
+  data: unknown,
+  ttl: number = 60,
+): Promise<void> {
   await getRedis().set(`price:${symbol}`, data, { ex: ttl });
 }
 
@@ -2832,7 +3755,10 @@ export async function getPrice(symbol: string): Promise<unknown> {
   return getRedis().get(`price:${symbol}`);
 }
 
-export async function setPricesBatch(prices: Map<string, unknown>, ttl: number = 60): Promise<void> {
+export async function setPricesBatch(
+  prices: Map<string, unknown>,
+  ttl: number = 60,
+): Promise<void> {
   const pipeline = getRedis().pipeline();
   for (const [symbol, data] of prices) {
     pipeline.set(`price:${symbol}`, data, { ex: ttl });
@@ -2891,7 +3817,10 @@ interface RawTwelveDataQuote {
   previous_close: string;
 }
 
-export function normalizeFinnhubTrade(trade: RawFinnhubTrade, assetType: AssetType): Partial<AssetTick> {
+export function normalizeFinnhubTrade(
+  trade: RawFinnhubTrade,
+  assetType: AssetType,
+): Partial<AssetTick> {
   return {
     symbol: trade.s,
     price: trade.p,
@@ -2902,7 +3831,10 @@ export function normalizeFinnhubTrade(trade: RawFinnhubTrade, assetType: AssetTy
   };
 }
 
-export function normalizeYahooQuote(quote: RawYahooQuote, assetType: AssetType): AssetTick {
+export function normalizeYahooQuote(
+  quote: RawYahooQuote,
+  assetType: AssetType,
+): AssetTick {
   return {
     symbol: quote.symbol,
     price: quote.regularMarketPrice,
@@ -2939,7 +3871,10 @@ export function normalizeCoinGecko(coin: RawCoinGeckoCoin): AssetTick {
   };
 }
 
-export function normalizeTwelveData(quote: RawTwelveDataQuote, assetType: AssetType): AssetTick {
+export function normalizeTwelveData(
+  quote: RawTwelveDataQuote,
+  assetType: AssetType,
+): AssetTick {
   return {
     symbol: quote.symbol,
     price: parseFloat(quote.close),
@@ -2972,7 +3907,10 @@ class SSEManager {
   private clients = new Map<string, SSEClient>();
   private symbolSubscribers = new Map<string, Set<string>>(); // symbol → client IDs
 
-  addClient(id: string, controller: ReadableStreamDefaultController): SSEClient {
+  addClient(
+    id: string,
+    controller: ReadableStreamDefaultController,
+  ): SSEClient {
     const client: SSEClient = { id, controller, symbols: new Set() };
     this.clients.set(id, client);
     return client;
@@ -3011,7 +3949,7 @@ class SSEManager {
   broadcast(symbol: string, data: unknown): void {
     const subscribers = this.symbolSubscribers.get(symbol);
     if (!subscribers || subscribers.size === 0) return;
-    const message = `data: ${JSON.stringify({ symbol, ...data as object })}\n\n`;
+    const message = `data: ${JSON.stringify({ symbol, ...(data as object) })}\n\n`;
     const encoder = new TextEncoder();
     const encoded = encoder.encode(message);
     for (const clientId of subscribers) {
@@ -3045,7 +3983,7 @@ class SSEManager {
 
   getSubscribedSymbols(): string[] {
     return Array.from(this.symbolSubscribers.keys()).filter(
-      (symbol) => (this.symbolSubscribers.get(symbol)?.size ?? 0) > 0
+      (symbol) => (this.symbolSubscribers.get(symbol)?.size ?? 0) > 0,
     );
   }
 }
@@ -3073,7 +4011,11 @@ export function handleSSEConnection(req: Request): Response {
 
       // Send initial connection message
       const encoder = new TextEncoder();
-      controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: "connected", clientId })}\n\n`));
+      controller.enqueue(
+        encoder.encode(
+          `data: ${JSON.stringify({ type: "connected", clientId })}\n\n`,
+        ),
+      );
 
       // Heartbeat every 30s
       const heartbeat = setInterval(() => {
@@ -3172,9 +4114,14 @@ export function handleWSOpen(ws: ServerWebSocket<WSClientData>): void {
   ws.send(JSON.stringify({ type: "connected", clientId: ws.data.id }));
 }
 
-export function handleWSMessage(ws: ServerWebSocket<WSClientData>, message: string | Buffer): void {
+export function handleWSMessage(
+  ws: ServerWebSocket<WSClientData>,
+  message: string | Buffer,
+): void {
   try {
-    const data = JSON.parse(typeof message === "string" ? message : message.toString()) as WSMessage;
+    const data = JSON.parse(
+      typeof message === "string" ? message : message.toString(),
+    ) as WSMessage;
 
     switch (data.type) {
       case "authenticate": {
@@ -3200,7 +4147,9 @@ export function handleWSMessage(ws: ServerWebSocket<WSClientData>, message: stri
         break;
     }
   } catch {
-    ws.send(JSON.stringify({ type: "error", message: "Invalid message format" }));
+    ws.send(
+      JSON.stringify({ type: "error", message: "Invalid message format" }),
+    );
   }
 }
 
@@ -3227,7 +4176,10 @@ const subscribedSymbols = new Set<string>();
 
 export function connectFinnhub(): void {
   const apiKey = process.env.FINNHUB_API_KEY;
-  if (!apiKey) { console.error("[Finnhub] No API key"); return; }
+  if (!apiKey) {
+    console.error("[Finnhub] No API key");
+    return;
+  }
 
   ws = new WebSocket(`wss://ws.finnhub.io?token=${apiKey}`);
 
@@ -3262,9 +4214,14 @@ export function connectFinnhub(): void {
 }
 
 function scheduleReconnect(): void {
-  const delay = Math.min(1000 * 2 ** reconnectAttempts + Math.random() * 1000, 30000);
+  const delay = Math.min(
+    1000 * 2 ** reconnectAttempts + Math.random() * 1000,
+    30000,
+  );
   reconnectAttempts++;
-  console.log(`[Finnhub] Reconnecting in ${Math.round(delay)}ms (attempt ${reconnectAttempts})`);
+  console.log(
+    `[Finnhub] Reconnecting in ${Math.round(delay)}ms (attempt ${reconnectAttempts})`,
+  );
   reconnectTimeout = setTimeout(connectFinnhub, delay);
 }
 
@@ -3298,13 +4255,13 @@ interface SymbolConfig {
 
 const symbolConfigs: SymbolConfig[] = [
   // Major indices
-  { symbol: "^GSPC", type: "index" },   // S&P 500
-  { symbol: "^DJI", type: "index" },    // Dow Jones
-  { symbol: "^IXIC", type: "index" },   // NASDAQ
-  { symbol: "^FTSE", type: "index" },   // FTSE 100
-  { symbol: "^N225", type: "index" },   // Nikkei 225
-  { symbol: "^HSI", type: "index" },    // Hang Seng
-  { symbol: "^GDAXI", type: "index" },  // DAX
+  { symbol: "^GSPC", type: "index" }, // S&P 500
+  { symbol: "^DJI", type: "index" }, // Dow Jones
+  { symbol: "^IXIC", type: "index" }, // NASDAQ
+  { symbol: "^FTSE", type: "index" }, // FTSE 100
+  { symbol: "^N225", type: "index" }, // Nikkei 225
+  { symbol: "^HSI", type: "index" }, // Hang Seng
+  { symbol: "^GDAXI", type: "index" }, // DAX
   // Commodities
   { symbol: "GC=F", type: "commodity" }, // Gold
   { symbol: "SI=F", type: "commodity" }, // Silver
@@ -3329,7 +4286,10 @@ export async function fetchYahooQuotes(): Promise<void> {
     for (const quote of quotes) {
       if (!quote || !quote.regularMarketPrice) continue;
       const config = symbolConfigs.find((s) => s.symbol === quote.symbol);
-      const tick = normalizeYahooQuote(quote as Parameters<typeof normalizeYahooQuote>[0], config?.type ?? "stock");
+      const tick = normalizeYahooQuote(
+        quote as Parameters<typeof normalizeYahooQuote>[0],
+        config?.type ?? "stock",
+      );
       priceMap.set(tick.symbol, tick);
       sseManager.broadcast(tick.symbol, tick);
     }
@@ -3362,9 +4322,11 @@ let pollingInterval: ReturnType<typeof setInterval> | null = null;
 
 export async function fetchCoinGeckoMarkets(): Promise<void> {
   try {
-    const url = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=24h";
+    const url =
+      "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=24h";
     const response = await fetch(url);
-    if (!response.ok) throw new Error(`CoinGecko API error: ${response.status}`);
+    if (!response.ok)
+      throw new Error(`CoinGecko API error: ${response.status}`);
 
     const coins = await response.json();
     const priceMap = new Map<string, AssetTick>();
@@ -3399,7 +4361,15 @@ import { setPricesBatch } from "../redis.js";
 import { sseManager } from "../sse/manager.js";
 import type { AssetTick, AssetType } from "@marketpulse/shared";
 
-const FOREX_PAIRS = ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/USD", "USD/CAD", "NZD/USD"];
+const FOREX_PAIRS = [
+  "EUR/USD",
+  "GBP/USD",
+  "USD/JPY",
+  "USD/CHF",
+  "AUD/USD",
+  "USD/CAD",
+  "NZD/USD",
+];
 
 let pollingInterval: ReturnType<typeof setInterval> | null = null;
 
@@ -3411,7 +4381,8 @@ export async function fetchTwelveDataQuotes(): Promise<void> {
     const symbols = FOREX_PAIRS.join(",");
     const url = `https://api.twelvedata.com/quote?symbol=${symbols}&apikey=${apiKey}`;
     const response = await fetch(url);
-    if (!response.ok) throw new Error(`Twelve Data API error: ${response.status}`);
+    if (!response.ok)
+      throw new Error(`Twelve Data API error: ${response.status}`);
 
     const data = await response.json();
     const priceMap = new Map<string, AssetTick>();
@@ -3419,7 +4390,10 @@ export async function fetchTwelveDataQuotes(): Promise<void> {
     // Twelve Data returns object keyed by symbol for multiple symbols
     for (const [symbol, quote] of Object.entries(data)) {
       if (typeof quote !== "object" || !quote) continue;
-      const tick = normalizeTwelveData(quote as Parameters<typeof normalizeTwelveData>[0], "forex" as AssetType);
+      const tick = normalizeTwelveData(
+        quote as Parameters<typeof normalizeTwelveData>[0],
+        "forex" as AssetType,
+      );
       priceMap.set(symbol, tick);
       sseManager.broadcast(symbol, tick);
     }
@@ -3485,7 +4459,7 @@ export function startDBFlush(intervalMs: number = 60_000): void {
           volume: t.volume,
           changePct: t.changePct,
           timestamp: new Date(t.timestamp),
-        }))
+        })),
       );
     } catch (err) {
       console.error("[DB Flush] Error persisting prices:", err);
@@ -3571,7 +4545,18 @@ const server = Bun.serve<WSClientData>({
 // Start data sources
 console.log(`[Realtime] Starting server on port ${PORT}`);
 connectFinnhub();
-subscribeFinnhub(["AAPL", "MSFT", "GOOGL", "AMZN", "TSLA", "NVDA", "META", "NFLX", "AMD", "INTC"]);
+subscribeFinnhub([
+  "AAPL",
+  "MSFT",
+  "GOOGL",
+  "AMZN",
+  "TSLA",
+  "NVDA",
+  "META",
+  "NFLX",
+  "AMD",
+  "INTC",
+]);
 startYahooPolling(15_000);
 startCoinGeckoPolling(60_000);
 startTwelveDataPolling(30_000);
@@ -3599,6 +4584,7 @@ git commit -m "feat: add Bun real-time server with SSE, WebSocket, and 4 data so
 ### Task 7: Create Background Jobs — News, AI, Alerts, Notifications
 
 **Files:**
+
 - Create: `apps/realtime/src/jobs/scheduler.ts`
 - Create: `apps/realtime/src/jobs/news-fetcher.ts`
 - Create: `apps/realtime/src/jobs/ai-analyzer.ts`
@@ -3622,13 +4608,19 @@ interface ScheduledJob {
 
 const jobs: ScheduledJob[] = [];
 
-export function registerJob(name: string, fn: () => Promise<void>, intervalMs: number): void {
+export function registerJob(
+  name: string,
+  fn: () => Promise<void>,
+  intervalMs: number,
+): void {
   jobs.push({ name, fn, intervalMs, timer: null, running: false });
 }
 
 export function startAllJobs(): void {
   for (const job of jobs) {
-    console.log(`[Scheduler] Starting job: ${job.name} (every ${job.intervalMs}ms)`);
+    console.log(
+      `[Scheduler] Starting job: ${job.name} (every ${job.intervalMs}ms)`,
+    );
     // Run immediately
     runJob(job);
     // Then schedule
@@ -3683,7 +4675,9 @@ async function fetchFinnhubNews(): Promise<FetchedArticle[]> {
   try {
     const from = new Date(Date.now() - 3600_000).toISOString().split("T")[0];
     const to = new Date().toISOString().split("T")[0];
-    const res = await fetch(`https://finnhub.io/api/v1/news?category=general&minId=0&from=${from}&to=${to}&token=${apiKey}`);
+    const res = await fetch(
+      `https://finnhub.io/api/v1/news?category=general&minId=0&from=${from}&to=${to}&token=${apiKey}`,
+    );
     if (!res.ok) return [];
     const data = await res.json();
     return data.slice(0, 50).map((a: Record<string, unknown>) => ({
@@ -3705,7 +4699,9 @@ async function fetchGNews(): Promise<FetchedArticle[]> {
   const apiKey = process.env.GNEWS_API_KEY;
   if (!apiKey) return [];
   try {
-    const res = await fetch(`https://gnews.io/api/v4/top-headlines?category=business&lang=en&max=20&apikey=${apiKey}`);
+    const res = await fetch(
+      `https://gnews.io/api/v4/top-headlines?category=business&lang=en&max=20&apikey=${apiKey}`,
+    );
     if (!res.ok) return [];
     const data = await res.json();
     return (data.articles ?? []).map((a: Record<string, unknown>) => ({
@@ -3727,18 +4723,24 @@ async function fetchCryptoPanic(): Promise<FetchedArticle[]> {
   const apiKey = process.env.CRYPTOPANIC_API_KEY;
   if (!apiKey) return [];
   try {
-    const res = await fetch(`https://cryptopanic.com/api/free/v1/posts/?auth_token=${apiKey}&public=true&kind=news`);
+    const res = await fetch(
+      `https://cryptopanic.com/api/free/v1/posts/?auth_token=${apiKey}&public=true&kind=news`,
+    );
     if (!res.ok) return [];
     const data = await res.json();
-    return (data.results ?? []).slice(0, 30).map((a: Record<string, unknown>) => ({
-      title: a.title as string,
-      source: (a.source as Record<string, string>)?.title ?? "CryptoPanic",
-      url: a.url as string,
-      publishedAt: a.published_at as string,
-      contentSnippet: "",
-      imageUrl: null,
-      symbols: ((a.currencies as Array<Record<string, string>>) ?? []).map((c) => `${c.code}-USD`),
-    }));
+    return (data.results ?? [])
+      .slice(0, 30)
+      .map((a: Record<string, unknown>) => ({
+        title: a.title as string,
+        source: (a.source as Record<string, string>)?.title ?? "CryptoPanic",
+        url: a.url as string,
+        publishedAt: a.published_at as string,
+        contentSnippet: "",
+        imageUrl: null,
+        symbols: ((a.currencies as Array<Record<string, string>>) ?? []).map(
+          (c) => `${c.code}-USD`,
+        ),
+      }));
   } catch (err) {
     console.error("[News] CryptoPanic fetch error:", err);
     return [];
@@ -3759,20 +4761,26 @@ export async function fetchAndStoreNews(): Promise<void> {
     const urlHash = createHash("sha256").update(article.url).digest("hex");
 
     try {
-      const [row] = await db.insert(newsArticles).values({
-        title: article.title,
-        source: article.source,
-        url: article.url,
-        publishedAt: new Date(article.publishedAt),
-        contentSnippet: article.contentSnippet,
-        imageUrl: article.imageUrl,
-        urlHash,
-      }).onConflictDoNothing().returning();
+      const [row] = await db
+        .insert(newsArticles)
+        .values({
+          title: article.title,
+          source: article.source,
+          url: article.url,
+          publishedAt: new Date(article.publishedAt),
+          contentSnippet: article.contentSnippet,
+          imageUrl: article.imageUrl,
+          urlHash,
+        })
+        .onConflictDoNothing()
+        .returning();
 
       if (row && article.symbols.length > 0) {
-        await db.insert(newsArticleAssets).values(
-          article.symbols.map((symbol) => ({ articleId: row.id, symbol }))
-        );
+        await db
+          .insert(newsArticleAssets)
+          .values(
+            article.symbols.map((symbol) => ({ articleId: row.id, symbol })),
+          );
       }
 
       if (row) inserted++;
@@ -3781,7 +4789,9 @@ export async function fetchAndStoreNews(): Promise<void> {
     }
   }
 
-  console.log(`[News] Fetched ${allArticles.length} articles, inserted ${inserted} new`);
+  console.log(
+    `[News] Fetched ${allArticles.length} articles, inserted ${inserted} new`,
+  );
 }
 ```
 
@@ -3792,13 +4802,21 @@ export async function fetchAndStoreNews(): Promise<void> {
 import { db } from "@marketpulse/db";
 import { newsArticles, newsAnalysis } from "@marketpulse/db/schema";
 import { eq, isNull, desc, sql } from "drizzle-orm";
-import { analyzeSentimentBatch, analyzeImpact, type SentimentResult } from "@marketpulse/ai";
+import {
+  analyzeSentimentBatch,
+  analyzeImpact,
+  type SentimentResult,
+} from "@marketpulse/ai";
 import { getPrice } from "../redis.js";
 
 export async function analyzeNewArticles(): Promise<void> {
   // Find articles without analysis
   const unanalyzed = await db
-    .select({ id: newsArticles.id, title: newsArticles.title, snippet: newsArticles.contentSnippet })
+    .select({
+      id: newsArticles.id,
+      title: newsArticles.title,
+      snippet: newsArticles.contentSnippet,
+    })
     .from(newsArticles)
     .leftJoin(newsAnalysis, eq(newsArticles.id, newsAnalysis.articleId))
     .where(isNull(newsAnalysis.id))
@@ -3809,29 +4827,49 @@ export async function analyzeNewArticles(): Promise<void> {
 
   // Tier 1: Sentiment scoring (Haiku)
   const sentimentResults = await analyzeSentimentBatch(
-    unanalyzed.map((a) => ({ id: a.id, title: a.title, snippet: a.snippet ?? "" }))
+    unanalyzed.map((a) => ({
+      id: a.id,
+      title: a.title,
+      snippet: a.snippet ?? "",
+    })),
   );
 
-  const highImpactArticles: Array<{ id: string; title: string; snippet: string; sentiment: SentimentResult }> = [];
+  const highImpactArticles: Array<{
+    id: string;
+    title: string;
+    snippet: string;
+    sentiment: SentimentResult;
+  }> = [];
 
   for (const [articleId, result] of sentimentResults) {
     const cachedUntil = new Date(Date.now() + 900_000); // 15 min
 
-    await db.insert(newsAnalysis).values({
-      articleId,
-      sentimentScore: result.score,
-      sentimentLabel: result.label,
-      confidence: result.confidence,
-      affectedAssets: result.affected_symbols.map((s) => ({ symbol: s, impact: "neutral", reasoning: "" })),
-      analyzedByModel: "claude-haiku-4-5",
-      cachedUntil,
-    }).onConflictDoNothing();
+    await db
+      .insert(newsAnalysis)
+      .values({
+        articleId,
+        sentimentScore: result.score,
+        sentimentLabel: result.label,
+        confidence: result.confidence,
+        affectedAssets: result.affected_symbols.map((s) => ({
+          symbol: s,
+          impact: "neutral",
+          reasoning: "",
+        })),
+        analyzedByModel: "claude-haiku-4-5",
+        cachedUntil,
+      })
+      .onConflictDoNothing();
 
     // Queue for Tier 2 if high impact
     if (Math.abs(result.score) > 0.5) {
       const article = unanalyzed.find((a) => a.id === articleId);
       if (article) {
-        highImpactArticles.push({ ...article, snippet: article.snippet ?? "", sentiment: result });
+        highImpactArticles.push({
+          ...article,
+          snippet: article.snippet ?? "",
+          sentiment: result,
+        });
       }
     }
   }
@@ -3842,7 +4880,11 @@ export async function analyzeNewArticles(): Promise<void> {
       const currentPrices: Record<string, number> = {};
       for (const symbol of article.sentiment.affected_symbols) {
         const price = await getPrice(symbol);
-        if (price && typeof price === "object" && "price" in (price as Record<string, unknown>)) {
+        if (
+          price &&
+          typeof price === "object" &&
+          "price" in (price as Record<string, unknown>)
+        ) {
           currentPrices[symbol] = (price as { price: number }).price;
         }
       }
@@ -3854,20 +4896,25 @@ export async function analyzeNewArticles(): Promise<void> {
         currentPrices,
       });
 
-      await db.update(newsAnalysis).set({
-        impactSummary: impact.impactSummary,
-        affectedAssets: impact.affectedAssets,
-        timeframe: impact.timeframe,
-        severity: impact.severity,
-        analyzedByModel: "claude-sonnet-4-6",
-        cachedUntil: new Date(Date.now() + 3600_000), // 1 hour
-      }).where(eq(newsAnalysis.articleId, article.id));
+      await db
+        .update(newsAnalysis)
+        .set({
+          impactSummary: impact.impactSummary,
+          affectedAssets: impact.affectedAssets,
+          timeframe: impact.timeframe,
+          severity: impact.severity,
+          analyzedByModel: "claude-sonnet-4-6",
+          cachedUntil: new Date(Date.now() + 3600_000), // 1 hour
+        })
+        .where(eq(newsAnalysis.articleId, article.id));
     } catch (err) {
       console.error(`[AI] Impact analysis failed for ${article.id}:`, err);
     }
   }
 
-  console.log(`[AI] Analyzed ${sentimentResults.size} articles, ${highImpactArticles.length} high-impact`);
+  console.log(
+    `[AI] Analyzed ${sentimentResults.size} articles, ${highImpactArticles.length} high-impact`,
+  );
 }
 ```
 
@@ -3879,22 +4926,31 @@ import { db } from "@marketpulse/db";
 import { alertRules, alertHistory } from "@marketpulse/db/schema";
 import { eq, and, or, isNull, lt } from "drizzle-orm";
 import { getPrice } from "../redis.js";
-import type { AlertConditionGroup, AlertCondition, NotificationChannel } from "@marketpulse/shared";
+import type {
+  AlertConditionGroup,
+  AlertCondition,
+  NotificationChannel,
+} from "@marketpulse/shared";
 
 export async function evaluateAlerts(): Promise<void> {
   // Get all active, non-expired rules that aren't in cooldown
   const now = new Date();
-  const rules = await db.select().from(alertRules).where(
-    and(
-      eq(alertRules.isActive, true),
-      or(isNull(alertRules.expiresAt), lt(now, alertRules.expiresAt!)),
-    )
-  );
+  const rules = await db
+    .select()
+    .from(alertRules)
+    .where(
+      and(
+        eq(alertRules.isActive, true),
+        or(isNull(alertRules.expiresAt), lt(now, alertRules.expiresAt!)),
+      ),
+    );
 
   for (const rule of rules) {
     // Check cooldown
     if (rule.lastTriggeredAt) {
-      const cooldownEnd = new Date(rule.lastTriggeredAt.getTime() + rule.cooldownMinutes * 60_000);
+      const cooldownEnd = new Date(
+        rule.lastTriggeredAt.getTime() + rule.cooldownMinutes * 60_000,
+      );
       if (now < cooldownEnd) continue;
     }
 
@@ -3902,31 +4958,41 @@ export async function evaluateAlerts(): Promise<void> {
     const triggered = await evaluateConditionGroup(conditions);
 
     if (triggered) {
-      console.log(`[Alerts] Rule "${rule.name}" triggered for user ${rule.userId}`);
+      console.log(
+        `[Alerts] Rule "${rule.name}" triggered for user ${rule.userId}`,
+      );
 
       // Record trigger
       await db.insert(alertHistory).values({
         ruleId: rule.id,
         triggerData: { evaluatedAt: now.toISOString() },
         notificationStatus: Object.fromEntries(
-          (rule.channels as NotificationChannel[]).map((ch) => [ch, "sent"])
+          (rule.channels as NotificationChannel[]).map((ch) => [ch, "sent"]),
         ),
       });
 
       // Update last triggered
-      await db.update(alertRules).set({
-        lastTriggeredAt: now,
-        updatedAt: now,
-      }).where(eq(alertRules.id, rule.id));
+      await db
+        .update(alertRules)
+        .set({
+          lastTriggeredAt: now,
+          updatedAt: now,
+        })
+        .where(eq(alertRules.id, rule.id));
 
       // Queue notification (will be handled by notification dispatcher)
       // For now, log it
-      console.log(`[Alerts] Queuing notification for rule ${rule.id} via channels:`, rule.channels);
+      console.log(
+        `[Alerts] Queuing notification for rule ${rule.id} via channels:`,
+        rule.channels,
+      );
     }
   }
 }
 
-async function evaluateConditionGroup(group: AlertConditionGroup): Promise<boolean> {
+async function evaluateConditionGroup(
+  group: AlertConditionGroup,
+): Promise<boolean> {
   const results = await Promise.all(group.rules.map(evaluateCondition));
   return group.operator === "AND"
     ? results.every(Boolean)
@@ -3941,14 +5007,23 @@ async function evaluateCondition(condition: AlertCondition): Promise<boolean> {
       const priceData = await getPrice(condition.symbol);
       if (!priceData || typeof priceData !== "object") return false;
       const price = (priceData as { price: number }).price;
-      return condition.type === "price_above" ? price > condition.value : price < condition.value;
+      return condition.type === "price_above"
+        ? price > condition.value
+        : price < condition.value;
     }
 
     case "price_change_pct": {
-      if (!condition.symbol || condition.value === undefined || !condition.operator) return false;
+      if (
+        !condition.symbol ||
+        condition.value === undefined ||
+        !condition.operator
+      )
+        return false;
       const priceData = await getPrice(condition.symbol);
       if (!priceData || typeof priceData !== "object") return false;
-      const changePct = Math.abs((priceData as { changePct: number }).changePct);
+      const changePct = Math.abs(
+        (priceData as { changePct: number }).changePct,
+      );
       return compareValues(changePct, condition.operator, condition.value);
     }
 
@@ -3968,12 +5043,18 @@ async function evaluateCondition(condition: AlertCondition): Promise<boolean> {
 
 function compareValues(actual: number, op: string, expected: number): boolean {
   switch (op) {
-    case "gt": return actual > expected;
-    case "lt": return actual < expected;
-    case "gte": return actual >= expected;
-    case "lte": return actual <= expected;
-    case "eq": return Math.abs(actual - expected) < 0.001;
-    default: return false;
+    case "gt":
+      return actual > expected;
+    case "lt":
+      return actual < expected;
+    case "gte":
+      return actual >= expected;
+    case "lte":
+      return actual <= expected;
+    case "eq":
+      return Math.abs(actual - expected) < 0.001;
+    default:
+      return false;
   }
 }
 ```
@@ -3986,7 +5067,11 @@ import { db } from "@marketpulse/db";
 import { notifications, userPreferences } from "@marketpulse/db/schema";
 import { eq, and } from "drizzle-orm";
 import { wsManager } from "../ws/manager.js";
-import type { NotificationChannel, NotificationSeverity, NotificationPreferences } from "@marketpulse/shared";
+import type {
+  NotificationChannel,
+  NotificationSeverity,
+  NotificationPreferences,
+} from "@marketpulse/shared";
 
 interface NotificationPayload {
   userId: string;
@@ -3997,22 +5082,36 @@ interface NotificationPayload {
   data: Record<string, unknown>;
 }
 
-export async function dispatchNotification(payload: NotificationPayload): Promise<void> {
+export async function dispatchNotification(
+  payload: NotificationPayload,
+): Promise<void> {
   // Get user preferences
-  const [prefs] = await db.select().from(userPreferences).where(eq(userPreferences.userId, payload.userId));
-  const notifPrefs = (prefs?.notificationPreferences ?? {}) as NotificationPreferences;
+  const [prefs] = await db
+    .select()
+    .from(userPreferences)
+    .where(eq(userPreferences.userId, payload.userId));
+  const notifPrefs = (prefs?.notificationPreferences ??
+    {}) as NotificationPreferences;
 
   // Determine channels based on severity
-  const channels = notifPrefs.severityChannels?.[payload.severity] ?? ["in_app"];
+  const channels = notifPrefs.severityChannels?.[payload.severity] ?? [
+    "in_app",
+  ];
 
   // Check quiet hours
-  if (notifPrefs.quietHoursStart && notifPrefs.quietHoursEnd && payload.severity !== "critical") {
+  if (
+    notifPrefs.quietHoursStart &&
+    notifPrefs.quietHoursEnd &&
+    payload.severity !== "critical"
+  ) {
     const now = new Date();
     const hours = now.getHours();
     const startHour = parseInt(notifPrefs.quietHoursStart.split(":")[0]!);
     const endHour = parseInt(notifPrefs.quietHoursEnd.split(":")[0]!);
-    if ((startHour <= endHour && hours >= startHour && hours < endHour) ||
-        (startHour > endHour && (hours >= startHour || hours < endHour))) {
+    if (
+      (startHour <= endHour && hours >= startHour && hours < endHour) ||
+      (startHour > endHour && (hours >= startHour || hours < endHour))
+    ) {
       // In quiet hours — only deliver in-app
       return deliverInApp(payload);
     }
@@ -4030,19 +5129,30 @@ export async function dispatchNotification(payload: NotificationPayload): Promis
   });
 
   // Deliver via each channel
-  const deliveries = channels.map((channel) => deliverViaChannel(channel, payload, notifPrefs));
+  const deliveries = channels.map((channel) =>
+    deliverViaChannel(channel, payload, notifPrefs),
+  );
   await Promise.allSettled(deliveries);
 }
 
 async function deliverInApp(payload: NotificationPayload): Promise<void> {
   await db.insert(notifications).values({
-    userId: payload.userId, type: payload.type, severity: payload.severity,
-    title: payload.title, body: payload.body, data: payload.data, channels: ["in_app"],
+    userId: payload.userId,
+    type: payload.type,
+    severity: payload.severity,
+    title: payload.title,
+    body: payload.body,
+    data: payload.data,
+    channels: ["in_app"],
   });
   wsManager.sendToUser(payload.userId, { type: "notification", payload });
 }
 
-async function deliverViaChannel(channel: NotificationChannel, payload: NotificationPayload, prefs: NotificationPreferences): Promise<void> {
+async function deliverViaChannel(
+  channel: NotificationChannel,
+  payload: NotificationPayload,
+  prefs: NotificationPreferences,
+): Promise<void> {
   switch (channel) {
     case "in_app":
       wsManager.sendToUser(payload.userId, { type: "notification", payload });
@@ -4054,15 +5164,20 @@ async function deliverViaChannel(channel: NotificationChannel, payload: Notifica
 
     case "push":
       // Web Push handled client-side via service worker
-      wsManager.sendToUser(payload.userId, { type: "push_notification", payload });
+      wsManager.sendToUser(payload.userId, {
+        type: "push_notification",
+        payload,
+      });
       break;
 
     case "telegram":
-      if (prefs.telegramChatId) await sendTelegram(prefs.telegramChatId, payload);
+      if (prefs.telegramChatId)
+        await sendTelegram(prefs.telegramChatId, payload);
       break;
 
     case "discord":
-      if (prefs.discordWebhookUrl) await sendDiscord(prefs.discordWebhookUrl, payload);
+      if (prefs.discordWebhookUrl)
+        await sendDiscord(prefs.discordWebhookUrl, payload);
       break;
   }
 }
@@ -4073,7 +5188,10 @@ async function sendEmail(payload: NotificationPayload): Promise<void> {
   // Use Resend API
   await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify({
       from: "MarketPulse <alerts@marketpulse.app>",
       to: [payload.userId], // Would need email lookup in production
@@ -4083,10 +5201,18 @@ async function sendEmail(payload: NotificationPayload): Promise<void> {
   });
 }
 
-async function sendTelegram(chatId: string, payload: NotificationPayload): Promise<void> {
+async function sendTelegram(
+  chatId: string,
+  payload: NotificationPayload,
+): Promise<void> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   if (!token) return;
-  const severityEmoji: Record<string, string> = { critical: "🔴", high: "🟠", medium: "🟡", low: "🟢" };
+  const severityEmoji: Record<string, string> = {
+    critical: "🔴",
+    high: "🟠",
+    medium: "🟡",
+    low: "🟢",
+  };
   const text = `${severityEmoji[payload.severity] ?? "📊"} *${payload.title}*\n${payload.body}`;
   await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
@@ -4095,18 +5221,28 @@ async function sendTelegram(chatId: string, payload: NotificationPayload): Promi
   });
 }
 
-async function sendDiscord(webhookUrl: string, payload: NotificationPayload): Promise<void> {
-  const colors: Record<string, number> = { critical: 0xff0000, high: 0xff8c00, medium: 0xffd700, low: 0x00ff00 };
+async function sendDiscord(
+  webhookUrl: string,
+  payload: NotificationPayload,
+): Promise<void> {
+  const colors: Record<string, number> = {
+    critical: 0xff0000,
+    high: 0xff8c00,
+    medium: 0xffd700,
+    low: 0x00ff00,
+  };
   await fetch(webhookUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      embeds: [{
-        title: payload.title,
-        description: payload.body,
-        color: colors[payload.severity] ?? 0x808080,
-        timestamp: new Date().toISOString(),
-      }],
+      embeds: [
+        {
+          title: payload.title,
+          description: payload.body,
+          color: colors[payload.severity] ?? 0x808080,
+          timestamp: new Date().toISOString(),
+        },
+      ],
     }),
   });
 }
@@ -4125,13 +5261,24 @@ import { getRedis } from "../redis.js";
 export async function generateMorningBriefing(): Promise<void> {
   const now = new Date();
   // Only run between 5:50 AM and 6:10 AM ET
-  const etHour = parseInt(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hour12: false }).format(now));
+  const etHour = parseInt(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      hour: "numeric",
+      hour12: false,
+    }).format(now),
+  );
   if (etHour !== 6) return;
 
   // Get overnight news (last 12 hours)
   const twelveHoursAgo = new Date(now.getTime() - 12 * 3600_000);
   const recentNews = await db
-    .select({ title: newsArticles.title, snippet: newsArticles.contentSnippet, sentiment: newsAnalysis.sentimentLabel, severity: newsAnalysis.severity })
+    .select({
+      title: newsArticles.title,
+      snippet: newsArticles.contentSnippet,
+      sentiment: newsAnalysis.sentimentLabel,
+      severity: newsAnalysis.severity,
+    })
     .from(newsArticles)
     .leftJoin(newsAnalysis, eq(newsArticles.id, newsAnalysis.articleId))
     .where(gte(newsArticles.publishedAt, twelveHoursAgo))
@@ -4140,15 +5287,18 @@ export async function generateMorningBriefing(): Promise<void> {
 
   if (recentNews.length === 0) return;
 
-  const newsContext = recentNews.map((n, i) => `${i + 1}. [${n.sentiment ?? "?"}] ${n.title}`).join("\n");
+  const newsContext = recentNews
+    .map((n, i) => `${i + 1}. [${n.sentiment ?? "?"}] ${n.title}`)
+    .join("\n");
 
   const client = getAnthropicClient();
   const response = await client.messages.create({
     model: "claude-opus-4-6",
     max_tokens: 2000,
-    messages: [{
-      role: "user",
-      content: `You are a senior financial market analyst writing a morning briefing for traders. Based on overnight news and developments, write a comprehensive but concise morning market preview.
+    messages: [
+      {
+        role: "user",
+        content: `You are a senior financial market analyst writing a morning briefing for traders. Based on overnight news and developments, write a comprehensive but concise morning market preview.
 
 Recent News (last 12 hours):
 ${newsContext}
@@ -4166,17 +5316,22 @@ Write a JSON response:
   "economic_calendar": "<any known economic events today>",
   "trading_ideas": "<2-3 actionable ideas based on current conditions>"
 }`,
-    }],
+      },
+    ],
   });
 
-  const text = response.content[0]!.type === "text" ? response.content[0].text : "";
+  const text =
+    response.content[0]!.type === "text" ? response.content[0].text : "";
   const content = JSON.parse(text);
 
   await db.insert(aiInsights).values({
     type: "morning_briefing",
     title: content.headline,
     content,
-    assetsMentioned: content.key_events?.flatMap((e: { assets_affected: string[] }) => e.assets_affected) ?? [],
+    assetsMentioned:
+      content.key_events?.flatMap(
+        (e: { assets_affected: string[] }) => e.assets_affected,
+      ) ?? [],
     expiresAt: new Date(now.getTime() + 12 * 3600_000), // 12 hour TTL
   });
 
@@ -4193,28 +5348,49 @@ import { getRedis } from "../redis.js";
 
 export async function generateMarketCloseSummary(): Promise<void> {
   const now = new Date();
-  const etHour = parseInt(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hour12: false }).format(now));
+  const etHour = parseInt(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      hour: "numeric",
+      hour12: false,
+    }).format(now),
+  );
   if (etHour !== 16) return; // 4 PM ET
 
   const redis = getRedis();
   // Get cached prices for major indices
-  const symbols = ["^GSPC", "^DJI", "^IXIC", "^FTSE", "^N225", "GC=F", "CL=F", "BTC-USD", "ETH-USD"];
+  const symbols = [
+    "^GSPC",
+    "^DJI",
+    "^IXIC",
+    "^FTSE",
+    "^N225",
+    "GC=F",
+    "CL=F",
+    "BTC-USD",
+    "ETH-USD",
+  ];
   const pipeline = redis.pipeline();
   for (const s of symbols) pipeline.get(`price:${s}`);
   const prices = await pipeline.exec();
 
-  const priceContext = symbols.map((s, i) => {
-    const data = prices[i] as { price: number; changePct: number } | null;
-    return data ? `${s}: $${data.price} (${data.changePct > 0 ? "+" : ""}${data.changePct.toFixed(2)}%)` : `${s}: N/A`;
-  }).join("\n");
+  const priceContext = symbols
+    .map((s, i) => {
+      const data = prices[i] as { price: number; changePct: number } | null;
+      return data
+        ? `${s}: $${data.price} (${data.changePct > 0 ? "+" : ""}${data.changePct.toFixed(2)}%)`
+        : `${s}: N/A`;
+    })
+    .join("\n");
 
   const client = getAnthropicClient();
   const response = await client.messages.create({
     model: "claude-sonnet-4-6",
     max_tokens: 1500,
-    messages: [{
-      role: "user",
-      content: `Write a market close summary for today. Here are closing/latest prices:
+    messages: [
+      {
+        role: "user",
+        content: `Write a market close summary for today. Here are closing/latest prices:
 
 ${priceContext}
 
@@ -4226,17 +5402,20 @@ JSON response:
   "sector_performance": "<brief sector overview>",
   "looking_ahead": "<what to watch tomorrow>"
 }`,
-    }],
+      },
+    ],
   });
 
-  const text = response.content[0]!.type === "text" ? response.content[0].text : "";
+  const text =
+    response.content[0]!.type === "text" ? response.content[0].text : "";
   const content = JSON.parse(text);
 
   await db.insert(aiInsights).values({
     type: "market_close",
     title: content.headline,
     content,
-    assetsMentioned: content.movers?.map((m: { symbol: string }) => m.symbol) ?? [],
+    assetsMentioned:
+      content.movers?.map((m: { symbol: string }) => m.symbol) ?? [],
     expiresAt: new Date(now.getTime() + 16 * 3600_000),
   });
 
@@ -4253,19 +5432,25 @@ import { aiInsights } from "@marketpulse/db/schema";
 export async function generateWeeklySectorReport(): Promise<void> {
   const now = new Date();
   // Only run on Sunday at 8 PM ET
-  const etFormatter = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", hour12: false });
+  const etFormatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    weekday: "short",
+    hour: "numeric",
+    hour12: false,
+  });
   const parts = etFormatter.formatToParts(now);
-  const day = parts.find(p => p.type === "weekday")!.value;
-  const hour = parseInt(parts.find(p => p.type === "hour")!.value);
+  const day = parts.find((p) => p.type === "weekday")!.value;
+  const hour = parseInt(parts.find((p) => p.type === "hour")!.value);
   if (day !== "Sun" || hour !== 20) return;
 
   const client = getAnthropicClient();
   const response = await client.messages.create({
     model: "claude-opus-4-6",
     max_tokens: 3000,
-    messages: [{
-      role: "user",
-      content: `You are a macro strategist. Write a weekly sector rotation report for the upcoming trading week. Cover all major sectors (Technology, Healthcare, Financials, Energy, Consumer Discretionary, Consumer Staples, Industrials, Materials, Utilities, Real Estate, Communication Services).
+    messages: [
+      {
+        role: "user",
+        content: `You are a macro strategist. Write a weekly sector rotation report for the upcoming trading week. Cover all major sectors (Technology, Healthcare, Financials, Energy, Consumer Discretionary, Consumer Staples, Industrials, Materials, Utilities, Real Estate, Communication Services).
 
 JSON response:
 {
@@ -4284,17 +5469,21 @@ JSON response:
   "risk_factors": ["<risk 1>", "<risk 2>"],
   "week_ahead_catalysts": ["<catalyst 1>", "<catalyst 2>"]
 }`,
-    }],
+      },
+    ],
   });
 
-  const text = response.content[0]!.type === "text" ? response.content[0].text : "";
+  const text =
+    response.content[0]!.type === "text" ? response.content[0].text : "";
   const content = JSON.parse(text);
 
   await db.insert(aiInsights).values({
     type: "sector_rotation",
     title: content.headline,
     content,
-    assetsMentioned: content.sectors?.flatMap((s: { top_picks: string[] }) => s.top_picks) ?? [],
+    assetsMentioned:
+      content.sectors?.flatMap((s: { top_picks: string[] }) => s.top_picks) ??
+      [],
     expiresAt: new Date(now.getTime() + 7 * 24 * 3600_000), // 1 week
   });
 
@@ -4317,11 +5506,11 @@ import { generateMarketCloseSummary } from "./jobs/market-close-summary.js";
 import { generateWeeklySectorReport } from "./jobs/weekly-sector-report.js";
 
 // Register background jobs
-registerJob("news-fetcher", fetchAndStoreNews, 60_000);         // Every 60s
-registerJob("ai-analyzer", analyzeNewArticles, 30_000);          // Every 30s
-registerJob("alert-evaluator", evaluateAlerts, 10_000);          // Every 10s
+registerJob("news-fetcher", fetchAndStoreNews, 60_000); // Every 60s
+registerJob("ai-analyzer", analyzeNewArticles, 30_000); // Every 30s
+registerJob("alert-evaluator", evaluateAlerts, 10_000); // Every 10s
 registerJob("morning-briefing", generateMorningBriefing, 60_000); // Check every 60s, runs at 6 AM ET
-registerJob("market-close", generateMarketCloseSummary, 60_000);  // Check every 60s, runs at 4 PM ET
+registerJob("market-close", generateMarketCloseSummary, 60_000); // Check every 60s, runs at 4 PM ET
 registerJob("weekly-report", generateWeeklySectorReport, 60_000); // Check every 60s, runs Sun 8 PM ET
 startAllJobs();
 ```
@@ -4342,6 +5531,7 @@ git commit -m "feat: add background jobs — news fetcher, AI analyzer, alert ev
 ### Task 8: Scaffold Next.js 15 App with Tailwind 4 + shadcn/ui
 
 **Files:**
+
 - Create: `apps/web/package.json`
 - Create: `apps/web/next.config.ts`
 - Create: `apps/web/tsconfig.json`
@@ -4427,9 +5617,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   transpilePackages: ["@marketpulse/shared"],
   images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "**" },
-    ],
+    remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion", "d3"],
@@ -4586,13 +5774,21 @@ body {
 
 /* Price change animations */
 @keyframes flash-green {
-  0% { background-color: rgba(34, 197, 94, 0.3); }
-  100% { background-color: transparent; }
+  0% {
+    background-color: rgba(34, 197, 94, 0.3);
+  }
+  100% {
+    background-color: transparent;
+  }
 }
 
 @keyframes flash-red {
-  0% { background-color: rgba(239, 68, 68, 0.3); }
-  100% { background-color: transparent; }
+  0% {
+    background-color: rgba(239, 68, 68, 0.3);
+  }
+  100% {
+    background-color: transparent;
+  }
 }
 
 .price-up {
@@ -4605,8 +5801,15 @@ body {
 
 /* Pulse indicator */
 @keyframes pulse-live {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.5); }
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.5);
+  }
 }
 
 .pulse-live {
@@ -4615,8 +5818,12 @@ body {
 
 /* Shimmer loading effect */
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 .skeleton {
@@ -4642,8 +5849,12 @@ body {
 
 /* Ticker ribbon animation */
 @keyframes ticker-scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .ticker-scroll {
@@ -4673,7 +5884,8 @@ export function formatPrice(price: number, decimals: number = 2): string {
 }
 
 export function formatLargeNumber(num: number): string {
-  if (num >= 1_000_000_000_000) return `${(num / 1_000_000_000_000).toFixed(2)}T`;
+  if (num >= 1_000_000_000_000)
+    return `${(num / 1_000_000_000_000).toFixed(2)}T`;
   if (num >= 1_000_000_000) return `${(num / 1_000_000_000).toFixed(2)}B`;
   if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(2)}M`;
   if (num >= 1_000) return `${(num / 1_000).toFixed(2)}K`;
@@ -4698,7 +5910,10 @@ export function formatRelativeTime(date: Date | string): string {
   if (diffMin < 60) return `${diffMin}m ago`;
   if (diffHour < 24) return `${diffHour}h ago`;
   if (diffDay < 7) return `${diffDay}d ago`;
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(new Date(date));
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+  }).format(new Date(date));
 }
 
 export function priceChangeColor(change: number): string {
@@ -4734,11 +5949,17 @@ export async function createClient() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       cookies: {
-        getAll() { return cookieStore.getAll(); },
+        getAll() {
+          return cookieStore.getAll();
+        },
         setAll(cookiesToSet) {
           try {
-            cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
-          } catch { /* Server Component — read-only */ }
+            cookiesToSet.forEach(({ name, value, options }) =>
+              cookieStore.set(name, value, options),
+            );
+          } catch {
+            /* Server Component — read-only */
+          }
         },
       },
     },
@@ -4821,22 +6042,32 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "MarketPulse — Real-Time Global Markets Intelligence",
-  description: "AI-powered real-time market dashboard with global coverage, news sentiment analysis, smart alerts, and portfolio tracking.",
+  description:
+    "AI-powered real-time market dashboard with global coverage, news sentiment analysis, smart alerts, and portfolio tracking.",
   icons: { icon: "/favicon.ico" },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
-        <Providers>
-          {children}
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
@@ -4868,6 +6099,7 @@ git commit -m "feat: scaffold Next.js 15 app with Tailwind 4, design system, tRP
 ### Task 9: Create Real-Time Hooks & Zustand Stores
 
 **Files:**
+
 - Create: `apps/web/src/hooks/use-sse-stream.ts`
 - Create: `apps/web/src/hooks/use-websocket.ts`
 - Create: `apps/web/src/hooks/use-realtime-price.ts`
@@ -4903,7 +6135,9 @@ export function useSSEStream(symbols: string[]) {
         if (data.symbol) {
           updatePrice(data.symbol, data);
         }
-      } catch { /* ignore parse errors */ }
+      } catch {
+        /* ignore parse errors */
+      }
     };
 
     es.onerror = () => {
@@ -4955,9 +6189,13 @@ export function useWebSocket(userId: string | null) {
       try {
         const data = JSON.parse(event.data) as WSMessage;
         if (data.type === "notification" && data.payload) {
-          addNotification(data.payload as Parameters<typeof addNotification>[0]);
+          addNotification(
+            data.payload as Parameters<typeof addNotification>[0],
+          );
         }
-      } catch { /* ignore */ }
+      } catch {
+        /* ignore */
+      }
     };
 
     ws.onclose = () => {
@@ -4969,7 +6207,9 @@ export function useWebSocket(userId: string | null) {
 
   useEffect(() => {
     connect();
-    return () => { wsRef.current?.close(); };
+    return () => {
+      wsRef.current?.close();
+    };
   }, [connect]);
 
   const send = useCallback((data: WSMessage) => {
@@ -5058,7 +6298,9 @@ interface NotificationState {
   notifications: Notification[];
   unreadCount: number;
   isOpen: boolean;
-  addNotification: (n: Omit<Notification, "id" | "isRead" | "createdAt">) => void;
+  addNotification: (
+    n: Omit<Notification, "id" | "isRead" | "createdAt">,
+  ) => void;
   markRead: (id: string) => void;
   markAllRead: () => void;
   setOpen: (open: boolean) => void;
@@ -5069,28 +6311,33 @@ export const useNotificationStore = create<NotificationState>((set) => ({
   unreadCount: 0,
   isOpen: false,
 
-  addNotification: (n) => set((state) => {
-    const notification: Notification = {
-      ...n,
-      id: crypto.randomUUID(),
-      isRead: false,
-      createdAt: new Date().toISOString(),
-    };
-    return {
-      notifications: [notification, ...state.notifications].slice(0, 100),
-      unreadCount: state.unreadCount + 1,
-    };
-  }),
+  addNotification: (n) =>
+    set((state) => {
+      const notification: Notification = {
+        ...n,
+        id: crypto.randomUUID(),
+        isRead: false,
+        createdAt: new Date().toISOString(),
+      };
+      return {
+        notifications: [notification, ...state.notifications].slice(0, 100),
+        unreadCount: state.unreadCount + 1,
+      };
+    }),
 
-  markRead: (id) => set((state) => ({
-    notifications: state.notifications.map((n) => n.id === id ? { ...n, isRead: true } : n),
-    unreadCount: Math.max(0, state.unreadCount - 1),
-  })),
+  markRead: (id) =>
+    set((state) => ({
+      notifications: state.notifications.map((n) =>
+        n.id === id ? { ...n, isRead: true } : n,
+      ),
+      unreadCount: Math.max(0, state.unreadCount - 1),
+    })),
 
-  markAllRead: () => set((state) => ({
-    notifications: state.notifications.map((n) => ({ ...n, isRead: true })),
-    unreadCount: 0,
-  })),
+  markAllRead: () =>
+    set((state) => ({
+      notifications: state.notifications.map((n) => ({ ...n, isRead: true })),
+      unreadCount: 0,
+    })),
 
   setOpen: (open) => set({ isOpen: open }),
 }));
@@ -5111,11 +6358,12 @@ export const useThemeStore = create<ThemeState>()(
   persist(
     (set) => ({
       theme: "dark",
-      toggleTheme: () => set((s) => {
-        const newTheme = s.theme === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", newTheme);
-        return { theme: newTheme };
-      }),
+      toggleTheme: () =>
+        set((s) => {
+          const newTheme = s.theme === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", newTheme);
+          return { theme: newTheme };
+        }),
       setTheme: (theme) => {
         document.documentElement.setAttribute("data-theme", theme);
         set({ theme });
@@ -5149,10 +6397,14 @@ export const useDashboardStore = create<DashboardState>()(
       isEditing: false,
       setWidgets: (widgets) => set({ widgets }),
       addWidget: (widget) => set((s) => ({ widgets: [...s.widgets, widget] })),
-      removeWidget: (id) => set((s) => ({ widgets: s.widgets.filter((w) => w.id !== id) })),
-      updateWidget: (id, updates) => set((s) => ({
-        widgets: s.widgets.map((w) => (w.id === id ? { ...w, ...updates } : w)),
-      })),
+      removeWidget: (id) =>
+        set((s) => ({ widgets: s.widgets.filter((w) => w.id !== id) })),
+      updateWidget: (id, updates) =>
+        set((s) => ({
+          widgets: s.widgets.map((w) =>
+            w.id === id ? { ...w, ...updates } : w,
+          ),
+        })),
       setEditing: (editing) => set({ isEditing: editing }),
     }),
     { name: "marketpulse-dashboard" },
@@ -5236,6 +6488,7 @@ git commit -m "feat: add real-time hooks (SSE, WebSocket, price) and Zustand sto
 ### Task 10: Build Shared UI Components
 
 **Files:**
+
 - Create: `apps/web/src/components/shared/price-display.tsx`
 - Create: `apps/web/src/components/shared/asset-chip.tsx`
 - Create: `apps/web/src/components/shared/pulse-indicator.tsx`
@@ -5265,13 +6518,23 @@ interface PriceDisplayProps {
   className?: string;
 }
 
-export function PriceDisplay({ symbol, showChange = true, showPercent = true, size = "md", className }: PriceDisplayProps) {
+export function PriceDisplay({
+  symbol,
+  showChange = true,
+  showPercent = true,
+  size = "md",
+  className,
+}: PriceDisplayProps) {
   const { tick, direction } = useRealtimePrice(symbol);
   const [flash, setFlash] = useState<"up" | "down" | null>(null);
   const prevPrice = useRef(tick?.price);
 
   useEffect(() => {
-    if (tick && prevPrice.current !== undefined && tick.price !== prevPrice.current) {
+    if (
+      tick &&
+      prevPrice.current !== undefined &&
+      tick.price !== prevPrice.current
+    ) {
       setFlash(tick.price > prevPrice.current ? "up" : "down");
       const timer = setTimeout(() => setFlash(null), 600);
       prevPrice.current = tick.price;
@@ -5281,7 +6544,11 @@ export function PriceDisplay({ symbol, showChange = true, showPercent = true, si
   }, [tick?.price]);
 
   if (!tick) {
-    return <span className={cn("skeleton h-5 w-20 rounded inline-block", className)} />;
+    return (
+      <span
+        className={cn("skeleton h-5 w-20 rounded inline-block", className)}
+      />
+    );
   }
 
   const sizes = {
@@ -5291,8 +6558,18 @@ export function PriceDisplay({ symbol, showChange = true, showPercent = true, si
   };
 
   return (
-    <span className={cn("font-mono-numbers inline-flex items-center gap-2 transition-colors", sizes[size], flash === "up" && "price-up", flash === "down" && "price-down", className)}>
-      <span className="text-foreground">${formatPrice(tick.price, tick.price < 1 ? 6 : 2)}</span>
+    <span
+      className={cn(
+        "font-mono-numbers inline-flex items-center gap-2 transition-colors",
+        sizes[size],
+        flash === "up" && "price-up",
+        flash === "down" && "price-down",
+        className,
+      )}
+    >
+      <span className="text-foreground">
+        ${formatPrice(tick.price, tick.price < 1 ? 6 : 2)}
+      </span>
       {showChange && (
         <span className={cn("text-sm", priceChangeColor(tick.changePct))}>
           {showPercent && formatPercent(tick.changePct)}
@@ -5316,7 +6593,11 @@ interface PulseIndicatorProps {
   size?: "sm" | "md";
 }
 
-export function PulseIndicator({ active = true, color = "green", size = "sm" }: PulseIndicatorProps) {
+export function PulseIndicator({
+  active = true,
+  color = "green",
+  size = "sm",
+}: PulseIndicatorProps) {
   const colors = {
     green: "bg-success",
     red: "bg-danger",
@@ -5328,9 +6609,20 @@ export function PulseIndicator({ active = true, color = "green", size = "sm" }: 
   return (
     <span className="relative inline-flex">
       {active && (
-        <span className={cn("absolute inline-flex h-full w-full rounded-full opacity-75 pulse-live", colors[color])} />
+        <span
+          className={cn(
+            "absolute inline-flex h-full w-full rounded-full opacity-75 pulse-live",
+            colors[color],
+          )}
+        />
       )}
-      <span className={cn("relative inline-flex rounded-full", sizes[size], colors[color])} />
+      <span
+        className={cn(
+          "relative inline-flex rounded-full",
+          sizes[size],
+          colors[color],
+        )}
+      />
     </span>
   );
 }
@@ -5357,7 +6649,12 @@ const typeColors: Record<AssetType, string> = {
   index: "bg-[#06b6d420] text-[#06b6d4]",
 };
 
-export function AssetChip({ symbol, type = "stock", onClick, className }: AssetChipProps) {
+export function AssetChip({
+  symbol,
+  type = "stock",
+  onClick,
+  className,
+}: AssetChipProps) {
   return (
     <button
       type="button"
@@ -5385,10 +6682,21 @@ interface SkeletonCardProps {
 
 export function SkeletonCard({ className, lines = 3 }: SkeletonCardProps) {
   return (
-    <div className={cn("rounded-xl border border-border bg-card p-4 space-y-3", className)}>
+    <div
+      className={cn(
+        "rounded-xl border border-border bg-card p-4 space-y-3",
+        className,
+      )}
+    >
       <div className="skeleton h-4 w-2/3 rounded" />
       {Array.from({ length: lines }).map((_, i) => (
-        <div key={i} className={cn("skeleton h-3 rounded", i === lines - 1 ? "w-1/2" : "w-full")} />
+        <div
+          key={i}
+          className={cn(
+            "skeleton h-3 rounded",
+            i === lines - 1 ? "w-1/2" : "w-full",
+          )}
+        />
       ))}
     </div>
   );
@@ -5408,7 +6716,12 @@ interface AnimatedCounterProps {
   className?: string;
 }
 
-export function AnimatedCounter({ value, format = (n) => n.toLocaleString(), duration = 500, className }: AnimatedCounterProps) {
+export function AnimatedCounter({
+  value,
+  format = (n) => n.toLocaleString(),
+  duration = 500,
+  className,
+}: AnimatedCounterProps) {
   const [display, setDisplay] = useState(value);
   const prevValue = useRef(value);
   const frameRef = useRef<number>();
@@ -5430,10 +6743,16 @@ export function AnimatedCounter({ value, format = (n) => n.toLocaleString(), dur
 
     frameRef.current = requestAnimationFrame(animate);
     prevValue.current = value;
-    return () => { if (frameRef.current) cancelAnimationFrame(frameRef.current); };
+    return () => {
+      if (frameRef.current) cancelAnimationFrame(frameRef.current);
+    };
   }, [value, duration]);
 
-  return <span className={cn("font-mono-numbers", className)}>{format(display)}</span>;
+  return (
+    <span className={cn("font-mono-numbers", className)}>
+      {format(display)}
+    </span>
+  );
 }
 ```
 
@@ -5451,7 +6770,13 @@ interface SparklineProps {
   className?: string;
 }
 
-export function Sparkline({ data, width = 100, height = 30, color, className }: SparklineProps) {
+export function Sparkline({
+  data,
+  width = 100,
+  height = 30,
+  color,
+  className,
+}: SparklineProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const isPositive = data.length >= 2 && data[data.length - 1]! >= data[0]!;
   const lineColor = color ?? (isPositive ? "#22c55e" : "#ef4444");
@@ -5496,7 +6821,15 @@ export function Sparkline({ data, width = 100, height = 30, color, className }: 
     ctx.fill();
   }, [data, width, height, lineColor]);
 
-  return <canvas ref={canvasRef} width={width} height={height} className={cn("block", className)} style={{ width, height }} />;
+  return (
+    <canvas
+      ref={canvasRef}
+      width={width}
+      height={height}
+      className={cn("block", className)}
+      style={{ width, height }}
+    />
+  );
 }
 ```
 
@@ -5511,7 +6844,11 @@ interface SentimentArcProps {
   className?: string;
 }
 
-export function SentimentArc({ score, size = 120, className }: SentimentArcProps) {
+export function SentimentArc({
+  score,
+  size = 120,
+  className,
+}: SentimentArcProps) {
   const normalized = (score + 1) / 2; // 0 to 1
   const angle = -90 + normalized * 180; // -90 to 90 degrees
   const radius = size / 2 - 10;
@@ -5522,11 +6859,20 @@ export function SentimentArc({ score, size = 120, className }: SentimentArcProps
   const needleY = centerY + radius * 0.8 * Math.sin((angle * Math.PI) / 180);
 
   const label = score > 0.3 ? "Bullish" : score < -0.3 ? "Bearish" : "Neutral";
-  const color = score > 0.3 ? "var(--color-success)" : score < -0.3 ? "var(--color-danger)" : "var(--color-warning)";
+  const color =
+    score > 0.3
+      ? "var(--color-success)"
+      : score < -0.3
+        ? "var(--color-danger)"
+        : "var(--color-warning)";
 
   return (
     <div className={cn("flex flex-col items-center", className)}>
-      <svg width={size} height={size / 2 + 20} viewBox={`0 0 ${size} ${size / 2 + 20}`}>
+      <svg
+        width={size}
+        height={size / 2 + 20}
+        viewBox={`0 0 ${size} ${size / 2 + 20}`}
+      >
         {/* Background arc */}
         <path
           d={`M 10 ${centerY} A ${radius} ${radius} 0 0 1 ${size - 10} ${centerY}`}
@@ -5536,13 +6882,37 @@ export function SentimentArc({ score, size = 120, className }: SentimentArcProps
           strokeLinecap="round"
         />
         {/* Colored arc segments */}
-        <path d={`M 10 ${centerY} A ${radius} ${radius} 0 0 1 ${centerX - radius * 0.5} ${centerY - radius * 0.866}`} fill="none" stroke="var(--color-danger)" strokeWidth="8" strokeLinecap="round" opacity="0.6" />
-        <path d={`M ${centerX + radius * 0.5} ${centerY - radius * 0.866} A ${radius} ${radius} 0 0 1 ${size - 10} ${centerY}`} fill="none" stroke="var(--color-success)" strokeWidth="8" strokeLinecap="round" opacity="0.6" />
+        <path
+          d={`M 10 ${centerY} A ${radius} ${radius} 0 0 1 ${centerX - radius * 0.5} ${centerY - radius * 0.866}`}
+          fill="none"
+          stroke="var(--color-danger)"
+          strokeWidth="8"
+          strokeLinecap="round"
+          opacity="0.6"
+        />
+        <path
+          d={`M ${centerX + radius * 0.5} ${centerY - radius * 0.866} A ${radius} ${radius} 0 0 1 ${size - 10} ${centerY}`}
+          fill="none"
+          stroke="var(--color-success)"
+          strokeWidth="8"
+          strokeLinecap="round"
+          opacity="0.6"
+        />
         {/* Needle */}
-        <line x1={centerX} y1={centerY} x2={needleX} y2={needleY} stroke={color} strokeWidth="2.5" strokeLinecap="round" />
+        <line
+          x1={centerX}
+          y1={centerY}
+          x2={needleX}
+          y2={needleY}
+          stroke={color}
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
         <circle cx={centerX} cy={centerY} r="4" fill={color} />
       </svg>
-      <span className="text-sm font-medium mt-1" style={{ color }}>{label}</span>
+      <span className="text-sm font-medium mt-1" style={{ color }}>
+        {label}
+      </span>
       <span className="text-xs text-muted">{score.toFixed(2)}</span>
     </div>
   );
@@ -5560,22 +6930,34 @@ interface SentimentBadgeProps {
   size?: "sm" | "md";
 }
 
-const sentimentConfig: Record<SentimentLabel, { label: string; bg: string; text: string }> = {
+const sentimentConfig: Record<
+  SentimentLabel,
+  { label: string; bg: string; text: string }
+> = {
   bullish: { label: "Bullish", bg: "bg-success-muted", text: "text-success" },
   bearish: { label: "Bearish", bg: "bg-danger-muted", text: "text-danger" },
   neutral: { label: "Neutral", bg: "bg-warning-muted", text: "text-warning" },
 };
 
-export function SentimentBadge({ sentiment, score, size = "sm" }: SentimentBadgeProps) {
+export function SentimentBadge({
+  sentiment,
+  score,
+  size = "sm",
+}: SentimentBadgeProps) {
   const config = sentimentConfig[sentiment];
   return (
-    <span className={cn(
-      "inline-flex items-center gap-1 rounded-full font-medium",
-      config.bg, config.text,
-      size === "sm" ? "px-2 py-0.5 text-xs" : "px-3 py-1 text-sm",
-    )}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full font-medium",
+        config.bg,
+        config.text,
+        size === "sm" ? "px-2 py-0.5 text-xs" : "px-3 py-1 text-sm",
+      )}
+    >
       {config.label}
-      {score !== undefined && <span className="opacity-70">({score.toFixed(2)})</span>}
+      {score !== undefined && (
+        <span className="opacity-70">({score.toFixed(2)})</span>
+      )}
     </span>
   );
 }

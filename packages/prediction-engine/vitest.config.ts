@@ -1,0 +1,11 @@
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    environment: "node",
+    include: ["src/**/__tests__/**/*.test.ts"],
+    exclude: ["**/live.integration.test.ts"],
+    testTimeout: 10_000,
+    setupFiles: [],
+  },
+});

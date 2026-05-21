@@ -10,8 +10,9 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.52.0",
-    "@upstash/redis": "^1.34.0",
-    "@marketpulse/shared": "workspace:*"
+    "@marketpulse/shared": "workspace:*",
+    "@upstash/redis": "^1.37.0",
+    "groq-sdk": "^1.1.2"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

@@ -1,10 +1,10 @@
 "use client";
 
-import { TrendingUp, Bitcoin, DollarSign, Gem, BarChart3 } from "lucide-react";
+import { TrendingUp, Bitcoin, DollarSign, Gem, BarChart3, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { AssetType } from "@marketpulse/shared";
 
-const ASSET_OPTIONS: { type: AssetType; label: string; description: string; Icon: React.ElementType }[] = [
+const ASSET_OPTIONS: { type: AssetType; label: string; description: string; Icon: LucideIcon }[] = [
   {
     type: "stock",
     label: "Stocks",

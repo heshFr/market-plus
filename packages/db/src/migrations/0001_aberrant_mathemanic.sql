@@ -1,0 +1,1 @@
+ALTER TABLE "events" ADD CONSTRAINT "events_source_source_id_unq" UNIQUE("source","source_id");

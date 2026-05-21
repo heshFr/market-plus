@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "totalResults": 3,
+  "articles": [
+    {
+      "source": { "id": null, "name": "Reuters" },
+      "author": "Reuters Staff",
+      "title": "India bank earnings season kicks off with HDFC beat",
+      "description": "HDFC Bank reported higher than expected NII.",
+      "url": "https://newsapi.example/india-banks",
+      "urlToImage": null,
+      "publishedAt": "2026-05-20T03:30:00Z",
+      "content": "..."
+    },
+    {
+      "source": { "id": null, "name": "WSJ" },
+      "title": "Fed signals patience on rate cuts",
+      "description": "FOMC minutes show divided views on timing.",
+      "url": "https://newsapi.example/fed-patience",
+      "publishedAt": "2026-05-20T04:00:00Z",
+      "content": "..."
+    },
+    {
+      "source": { "id": null, "name": "Bad" },
+      "title": "Missing URL article",
+      "description": "Should skip",
+      "url": "",
+      "publishedAt": "2026-05-20T05:00:00Z",
+      "content": "..."
+    }
+  ]
+}

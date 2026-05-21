@@ -25,9 +25,9 @@ const MARKETS: Market[] = [
 ];
 
 const STATUS_COLOR: Record<Market["status"], string> = {
-  "open-up":   "#22c55e",
-  "open-down": "#ef4444",
-  "closed":    "#888899",
+  "open-up":   "#4ea46a",
+  "open-down": "#c25450",
+  "closed":    "#6e6e78",
 };
 
 const GLOBE_RADIUS = 1.5;
@@ -144,9 +144,9 @@ function GlobeGroup({
       <mesh>
         <sphereGeometry args={[GLOBE_RADIUS, 64, 64]} />
         <meshStandardMaterial
-          color="#0d0d1a"
-          roughness={0.9}
-          metalness={0.1}
+          color="#141418"
+          roughness={0.95}
+          metalness={0.08}
         />
       </mesh>
 
@@ -154,10 +154,10 @@ function GlobeGroup({
       <mesh>
         <sphereGeometry args={[GLOBE_RADIUS + 0.001, 32, 16]} />
         <meshBasicMaterial
-          color="#1e1e3a"
+          color="#3a3a44"
           wireframe
           transparent
-          opacity={0.35}
+          opacity={0.4}
         />
       </mesh>
 
@@ -165,9 +165,9 @@ function GlobeGroup({
       <mesh>
         <sphereGeometry args={[GLOBE_RADIUS + 0.04, 32, 32]} />
         <meshBasicMaterial
-          color="#1a2a5e"
+          color="#c9a86a"
           transparent
-          opacity={0.08}
+          opacity={0.06}
           side={THREE.BackSide}
         />
       </mesh>
@@ -203,7 +203,7 @@ export function GlobeVisualization({
       style={{
         width: "100%",
         height,
-        background: "#050508",
+        background: "#0b0b0e",
         borderRadius: 12,
         overflow: "hidden",
         position: "relative",
@@ -215,12 +215,12 @@ export function GlobeVisualization({
         style={{ width: "100%", height: "100%" }}
         onPointerMissed={() => setSelected(null)}
       >
-        <color attach="background" args={["#050508"]} />
-        <Stars radius={80} depth={40} count={4000} factor={3} fade speed={0.5} />
+        <color attach="background" args={["#0b0b0e"]} />
+        <Stars radius={80} depth={40} count={3000} factor={2.5} fade speed={0.4} />
 
-        <ambientLight intensity={0.25} />
-        <directionalLight position={[4, 3, 2]} intensity={1.2} color="#ddeeff" />
-        <directionalLight position={[-3, -2, -2]} intensity={0.2} color="#3344aa" />
+        <ambientLight intensity={0.3} />
+        <directionalLight position={[4, 3, 2]} intensity={1.1} color="#f2f2f4" />
+        <directionalLight position={[-3, -2, -2]} intensity={0.15} color="#c9a86a" />
 
         <GlobeGroup selectedMarket={selected} onSelect={setSelected} />
       </Canvas>
@@ -244,8 +244,10 @@ export function GlobeVisualization({
               alignItems: "center",
               gap: 5,
               fontSize: 11,
-              color: "#8888a0",
-              fontFamily: "Inter, system-ui, sans-serif",
+              color: "#a6a6b0",
+              fontFamily: "Inter Tight, Inter, system-ui, sans-serif",
+              textTransform: "uppercase",
+              letterSpacing: "0.06em",
             }}
           >
             <span

@@ -1,13 +1,13 @@
 "use client";
 
-import { LayoutDashboard, TrendingUp, LineChart, Newspaper, Globe } from "lucide-react";
+import { LayoutDashboard, TrendingUp, LineChart, Newspaper, Globe, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LAYOUT_TEMPLATES } from "@marketpulse/shared";
 import type { LayoutTemplate } from "@marketpulse/shared";
 
 const TEMPLATE_META: Record<
   LayoutTemplate,
-  { Icon: React.ElementType; tagline: string; tags: string[] }
+  { Icon: LucideIcon; tagline: string; tags: string[] }
 > = {
   day_trader: {
     Icon: TrendingUp,

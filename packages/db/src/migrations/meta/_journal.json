@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1777313163699,
+      "tag": "0000_brief_white_tiger",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1777313518905,
+      "tag": "0001_aberrant_mathemanic",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1777609449653,
+      "tag": "0002_predict_engine_and_outcomes",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1779840000000,
+      "tag": "0003_feature_flags",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1779840060000,
+      "tag": "0004_rls_system_tables",
+      "breakpoints": true
+    }
+  ]
+}

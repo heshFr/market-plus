@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
   createChart,
-  CandlestickSeries,
   type IChartApi,
   type ISeriesApi,
   type CandlestickData,
@@ -10,12 +9,14 @@ import {
 } from "lightweight-charts";
 import { cn } from "@/lib/utils";
 
+type Interval = "1m" | "5m" | "15m" | "1h" | "4h" | "1d";
+
 interface PriceChartProps {
   symbol?: string;
-  interval?: "1m" | "5m" | "15m" | "1h" | "4h" | "1d";
+  interval?: Interval;
 }
 
-const INTERVALS: PriceChartProps["interval"][] = ["1m", "5m", "15m", "1h", "4h", "1d"];
+const INTERVALS: Interval[] = ["1m", "5m", "15m", "1h", "4h", "1d"];
 
 function generateCandles(count: number, base = 220): CandlestickData<UTCTimestamp>[] {
   const out: CandlestickData<UTCTimestamp>[] = [];
@@ -67,7 +68,7 @@ export function PriceChartWidget({ symbol = "AAPL", interval = "5m" }: PriceChar
       autoSize: true,
     });
 
-    const series = chart.addSeries(CandlestickSeries, {
+    const series = chart.addCandlestickSeries({
       upColor: "#22c55e",
       downColor: "#ef4444",
       borderUpColor: "#22c55e",

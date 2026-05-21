@@ -11,6 +11,7 @@ import {
   Zap,
   BarChart3,
   AlertTriangle,
+  type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatRelativeTime } from "@/lib/format";
@@ -50,7 +51,7 @@ export interface Insight {
   detail: MorningBriefingDetail | ImpactDetail | WeeklyReportDetail;
 }
 
-const typeConfig: Record<InsightType, { label: string; Icon: React.ElementType; bg: string; text: string }> = {
+const typeConfig: Record<InsightType, { label: string; Icon: LucideIcon; bg: string; text: string }> = {
   morning_briefing: {
     label: "Morning Briefing",
     Icon: Sun,
@@ -71,7 +72,7 @@ const typeConfig: Record<InsightType, { label: string; Icon: React.ElementType; 
   },
 };
 
-const biasConfig: Record<BiasTone, { Icon: React.ElementType; cls: string; label: string }> = {
+const biasConfig: Record<BiasTone, { Icon: LucideIcon; cls: string; label: string }> = {
   bullish: { Icon: TrendingUp, cls: "text-success", label: "Bullish" },
   bearish: { Icon: TrendingDown, cls: "text-danger", label: "Bearish" },
   neutral: { Icon: Minus, cls: "text-warning", label: "Neutral" },
@@ -245,8 +246,8 @@ interface InsightCardProps {
 
 export function InsightCard({ insight }: InsightCardProps) {
   const [expanded, setExpanded] = useState(false);
-  const { Icon: TypeIcon, label, bg, text } = typeConfig[insight.type];
-  const { Icon: BiasIcon, cls: biasCls } = biasConfig[insight.bias];
+  const { Icon: TypeIcon, label, bg, text } = typeConfig[insight.type]!;
+  const { Icon: BiasIcon, cls: biasCls } = biasConfig[insight.bias]!;
 
   return (
     <article

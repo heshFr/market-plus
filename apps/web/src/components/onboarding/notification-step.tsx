@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, Smartphone, Send, Bell } from "lucide-react";
+import { Mail, Smartphone, Send, Bell, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type NotificationChannel = "email" | "push" | "telegram" | "in_app";
@@ -9,7 +9,7 @@ interface ChannelConfig {
   id: NotificationChannel;
   label: string;
   description: string;
-  Icon: React.ElementType;
+  Icon: LucideIcon;
   badge?: string;
 }
 

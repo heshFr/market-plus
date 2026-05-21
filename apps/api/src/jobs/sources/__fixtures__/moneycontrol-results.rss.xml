@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>MoneyControl Results</title>
+<item>
+  <title><![CDATA[Reliance Industries Q2 net profit rises 12%]]></title>
+  <link>https://www.moneycontrol.com/news/business/earnings/reliance-q2-12345.html</link>
+  <description><![CDATA[Reliance posted ₹19,000 cr net profit for the quarter.]]></description>
+  <pubDate>Wed, 20 May 2026 10:30:00 +0530</pubDate>
+  <guid>https://www.moneycontrol.com/news/business/earnings/reliance-q2-12345.html</guid>
+</item>
+<item>
+  <title>HDFC Bank Q2 results miss estimates</title>
+  <link>https://www.moneycontrol.com/news/business/earnings/hdfc-q2-12346.html</link>
+  <description>Net profit at 15000 cr, below consensus of 15500 cr.</description>
+  <pubDate>Wed, 20 May 2026 09:00:00 +0530</pubDate>
+  <guid>mc-12346</guid>
+</item>
+<item>
+  <title>Invalid item without link</title>
+  <description>Should be skipped by parser.</description>
+  <pubDate>Wed, 20 May 2026 08:00:00 +0530</pubDate>
+</item>
+</channel>
+</rss>

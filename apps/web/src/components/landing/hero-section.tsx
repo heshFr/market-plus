@@ -1,10 +1,10 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const ORB_VARIANTS = {
+const ORB_VARIANTS: Variants = {
   animate: (i: number) => ({
     y: [0, -30, 0],
     x: [0, i % 2 === 0 ? 20 : -20, 0],
@@ -12,7 +12,7 @@ const ORB_VARIANTS = {
     transition: {
       duration: 8 + i * 2,
       repeat: Infinity,
-      ease: "easeInOut",
+      ease: [0.42, 0, 0.58, 1],
     },
   }),
 };

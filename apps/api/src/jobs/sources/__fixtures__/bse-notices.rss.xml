@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>BSE Notices</title>
+<item>
+  <title>Notice: Trading suspension for ZZZCORP</title>
+  <link>https://bseindia.example/notice-zzz</link>
+  <description>Trading suspended pending clarification.</description>
+  <pubDate>Wed, 20 May 2026 09:30:00 +0530</pubDate>
+  <guid>bse-1</guid>
+</item>
+<item>
+  <title>Circular: Margin requirement update</title>
+  <link>https://bseindia.example/circular-2</link>
+  <description>Effective from 2026-06-01.</description>
+  <pubDate>Wed, 20 May 2026 08:30:00 +0530</pubDate>
+  <guid>bse-2</guid>
+</item>
+</channel></rss>

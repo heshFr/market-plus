@@ -21,21 +21,16 @@ function deriveHolding(h: Holding) {
   const costBasis = h.shares * h.avgCost;
   const totalPnl = marketValue - costBasis;
   const totalPnlPct = costBasis > 0 ? (totalPnl / costBasis) * 100 : 0;
-  const dayChangePct = (Math.random() * 8 - 4);
-  const dayChange = marketValue * (dayChangePct / 100);
+  // Day-change should come from real prior-close diff. Until that wires up,
+  // we render zero rather than randomise (random values caused SSR/CSR
+  // hydration mismatches).
+  const dayChangePct = 0;
+  const dayChange = 0;
   return { ...h, marketValue, costBasis, totalPnl, totalPnlPct, dayChange, dayChangePct };
 }
 
-export const SAMPLE_HOLDINGS: Holding[] = [
-  { id: "h1", symbol: "AAPL",    name: "Apple Inc.",             type: "stock",     shares: 50,   avgCost: 172.40, currentPrice: 213.55 },
-  { id: "h2", symbol: "NVDA",    name: "NVIDIA Corp.",           type: "stock",     shares: 30,   avgCost: 485.20, currentPrice: 875.40 },
-  { id: "h3", symbol: "BTC-USD", name: "Bitcoin",                type: "crypto",    shares: 0.85, avgCost: 38200,  currentPrice: 64500  },
-  { id: "h4", symbol: "TSLA",    name: "Tesla Inc.",             type: "stock",     shares: 40,   avgCost: 255.80, currentPrice: 179.22 },
-  { id: "h5", symbol: "ETH-USD", name: "Ethereum",               type: "crypto",    shares: 4.2,  avgCost: 2100,   currentPrice: 3440   },
-  { id: "h6", symbol: "GC=F",    name: "Gold Futures",           type: "commodity", shares: 2,    avgCost: 1980,   currentPrice: 2340   },
-  { id: "h7", symbol: "MSFT",    name: "Microsoft Corp.",        type: "stock",     shares: 25,   avgCost: 310.00, currentPrice: 415.80 },
-  { id: "h8", symbol: "^GSPC",   name: "S&P 500 Index",         type: "index",     shares: 1,    avgCost: 4700,   currentPrice: 5260   },
-];
+/** Empty by design — real holdings come from `brokers.holdings` query. */
+export const SAMPLE_HOLDINGS: Holding[] = [];
 
 type SortKey = "symbol" | "shares" | "avgCost" | "currentPrice" | "marketValue" | "dayChange" | "totalPnl";
 type SortDir = "asc" | "desc";

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>SEBI</title>
+<item>
+  <title>SEBI order: Penalty on broker XYZ</title>
+  <link>https://sebi.example/order-xyz</link>
+  <description>Imposed fine of 50 lakh.</description>
+  <pubDate>Wed, 20 May 2026 12:00:00 +0530</pubDate>
+  <guid>sebi-1</guid>
+</item>
+<item>
+  <title>SEBI consultation paper on disclosures</title>
+  <link>https://sebi.example/consult-disc</link>
+  <description>Public comments invited until 2026-06-15.</description>
+  <pubDate>Wed, 20 May 2026 13:00:00 +0530</pubDate>
+  <guid>sebi-2</guid>
+</item>
+</channel></rss>

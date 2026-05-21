@@ -13,75 +13,8 @@ export interface HistoryEntry {
   triggeredAt: string;
 }
 
-const now = Date.now();
-const t = (ms: number) => new Date(now - ms).toISOString();
-
-export const SAMPLE_HISTORY: HistoryEntry[] = [
-  {
-    id: "h1",
-    ruleName: "AAPL breakout",
-    symbol: "AAPL",
-    assetType: "stock",
-    conditionMet: "Price crossed above $245.00",
-    triggeredAt: t(1000 * 60 * 8),
-  },
-  {
-    id: "h2",
-    ruleName: "BTC volatility spike",
-    symbol: "BTC-USD",
-    assetType: "crypto",
-    conditionMet: "24h change exceeded +5.2%",
-    triggeredAt: t(1000 * 60 * 47),
-  },
-  {
-    id: "h3",
-    ruleName: "S&P 500 sentiment turn",
-    symbol: "^GSPC",
-    assetType: "index",
-    conditionMet: "AI sentiment crossed bearish threshold",
-    triggeredAt: t(1000 * 60 * 95),
-  },
-  {
-    id: "h4",
-    ruleName: "NVDA momentum",
-    symbol: "NVDA",
-    assetType: "stock",
-    conditionMet: "Price crossed above $880.00",
-    triggeredAt: t(1000 * 60 * 60 * 3.5),
-  },
-  {
-    id: "h5",
-    ruleName: "EUR/USD range break",
-    symbol: "EUR/USD",
-    assetType: "forex",
-    conditionMet: "Price fell below 1.0850",
-    triggeredAt: t(1000 * 60 * 60 * 7),
-  },
-  {
-    id: "h6",
-    ruleName: "Gold all-time high watch",
-    symbol: "GC=F",
-    assetType: "commodity",
-    conditionMet: "Price crossed above $2,480.00",
-    triggeredAt: t(1000 * 60 * 60 * 14),
-  },
-  {
-    id: "h7",
-    ruleName: "BTC volatility spike",
-    symbol: "BTC-USD",
-    assetType: "crypto",
-    conditionMet: "24h change exceeded +5.8%",
-    triggeredAt: t(1000 * 60 * 60 * 28),
-  },
-  {
-    id: "h8",
-    ruleName: "TSLA earnings drop",
-    symbol: "TSLA",
-    assetType: "stock",
-    conditionMet: "24h change fell below -8.0%",
-    triggeredAt: t(1000 * 60 * 60 * 36),
-  },
-];
+/** Empty by design — real entries are passed in from `alerts.history` tRPC. */
+export const SAMPLE_HISTORY: HistoryEntry[] = [];
 
 interface AlertHistoryListProps {
   entries?: HistoryEntry[];

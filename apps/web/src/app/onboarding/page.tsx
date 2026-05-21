@@ -3,239 +3,306 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Check, TrendingUp } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { InterestStep } from "@/components/onboarding/interest-step";
-import { WatchlistStep } from "@/components/onboarding/watchlist-step";
-import { LayoutStep } from "@/components/onboarding/layout-step";
-import { NotificationStep, type NotificationPrefs } from "@/components/onboarding/notification-step";
-import type { AssetType, LayoutTemplate } from "@marketpulse/shared";
+import { trpc } from "@/lib/trpc";
 
-const STEPS = ["Interests", "Watchlist", "Layout", "Notifications"] as const;
+const STEPS = ["Experience", "Markets", "Assets", "Preview"] as const;
 
-interface OnboardingState {
-  interests: AssetType[];
-  watchlist: string[];
-  layout: LayoutTemplate | null;
-  notifications: NotificationPrefs;
-}
-
-const DEFAULT_STATE: OnboardingState = {
-  interests: [],
-  watchlist: [],
-  layout: null,
-  notifications: {
-    in_app: true,
-    email: false,
-    push: false,
-    telegram: false,
+const EXPERIENCE_OPTIONS = [
+  {
+    id: "beginner" as const,
+    title: "New to markets",
+    blurb: "I want to learn what's happening and why.",
+    uiMode: "learn" as const,
   },
+  {
+    id: "intermediate" as const,
+    title: "Some experience",
+    blurb: "I've traded a bit. Plain reasoning works for me.",
+    uiMode: "learn" as const,
+  },
+  {
+    id: "advanced" as const,
+    title: "Experienced trader",
+    blurb: "Show me signals, indicators, raw confidence.",
+    uiMode: "expert" as const,
+  },
+];
+
+const REGION_OPTIONS = [
+  { id: "global", label: "Global" },
+  { id: "us", label: "United States" },
+  { id: "india", label: "India" },
+  { id: "europe", label: "Europe" },
+  { id: "asia", label: "Asia" },
+  { id: "crypto", label: "Crypto" },
+] as const;
+
+const REGION_TO_FILTER: Record<string, string[]> = {
+  global: ["index", "macro", "commodity"],
+  us: ["stock"],
+  india: ["index"],
+  europe: ["index"],
+  asia: ["index"],
+  crypto: ["crypto"],
 };
 
-const slideVariants = {
-  enter: (direction: number) => ({
-    x: direction > 0 ? 48 : -48,
-    opacity: 0,
-  }),
-  center: {
-    x: 0,
-    opacity: 1,
-  },
-  exit: (direction: number) => ({
-    x: direction > 0 ? -48 : 48,
-    opacity: 0,
-  }),
-};
-
-const transition = { duration: 0.22, ease: [0.4, 0, 0.2, 1] as const };
+type Experience = "beginner" | "intermediate" | "advanced";
+type Region = (typeof REGION_OPTIONS)[number]["id"];
 
 export default function OnboardingPage() {
   const router = useRouter();
   const [step, setStep] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const [state, setState] = useState<OnboardingState>(DEFAULT_STATE);
-  const [finishing, setFinishing] = useState(false);
+  const [experience, setExperience] = useState<Experience | null>(null);
+  const [regions, setRegions] = useState<Region[]>(["global"]);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [submitting, setSubmitting] = useState(false);
 
-  const totalSteps = STEPS.length;
+  const allAssets = trpc.assets.trending.useQuery({ limit: 100 });
+  const filteredAssets = (allAssets.data ?? []).filter((a) => {
+    if (regions.length === 0) return true;
+    const allowedTypes = new Set(regions.flatMap((r) => REGION_TO_FILTER[r] ?? []));
+    return allowedTypes.has(a.type);
+  });
 
-  function next() {
-    if (step < totalSteps - 1) {
-      setDirection(1);
-      setStep((s) => s + 1);
-    }
+  const updateProfile = trpc.user.updateProfile.useMutation();
+  const completeOnboarding = trpc.user.completeOnboarding.useMutation();
+
+  const canNext =
+    (step === 0 && experience !== null) ||
+    (step === 1 && regions.length > 0) ||
+    (step === 2 && picked.length >= 3) ||
+    step === 3;
+
+  function toggleRegion(r: Region) {
+    setRegions((prev) => (prev.includes(r) ? prev.filter((x) => x !== r) : [...prev, r]));
   }
 
-  function back() {
-    if (step > 0) {
-      setDirection(-1);
-      setStep((s) => s - 1);
+  function togglePick(symbol: string) {
+    setPicked((prev) => {
+      if (prev.includes(symbol)) return prev.filter((s) => s !== symbol);
+      if (prev.length >= 10) return prev;
+      return [...prev, symbol];
+    });
+  }
+
+  async function next() {
+    if (step === 0 && experience) {
+      const choice = EXPERIENCE_OPTIONS.find((o) => o.id === experience)!;
+      await updateProfile.mutateAsync({ experienceLevel: experience, uiMode: choice.uiMode });
     }
+    if (step === 1) {
+      await updateProfile.mutateAsync({ regionFocus: regions });
+    }
+    setStep((s) => Math.min(s + 1, STEPS.length - 1));
   }
 
   async function finish() {
-    setFinishing(true);
-    await new Promise((r) => setTimeout(r, 400));
-    router.push("/dashboard");
+    setSubmitting(true);
+    try {
+      await completeOnboarding.mutateAsync();
+      router.push("/dashboard");
+    } catch {
+      setSubmitting(false);
+    }
   }
 
-  const canNext = step === 0 ? state.interests.length > 0 : true;
-  const isLast = step === totalSteps - 1;
-
   return (
-    <div className="flex min-h-screen flex-col bg-background px-4 py-8">
-      <div className="mx-auto w-full max-w-2xl flex-1 flex flex-col">
-        <div className="mb-8 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-muted">
-              <TrendingUp className="h-4 w-4 text-accent" />
-            </div>
-            <span className="font-semibold tracking-tight text-foreground">MarketPulse</span>
+    <div className="min-h-screen bg-canvas px-4 py-10">
+      <div className="mx-auto w-full max-w-2xl">
+        <header className="mb-8 flex items-center justify-between">
+          <div className="flex items-center gap-2 font-display text-lg text-text-primary">
+            <span aria-hidden>◆</span>
+            MarketPulse
           </div>
-          <Link
-            href="/dashboard"
-            className="text-sm text-muted transition-colors hover:text-foreground"
-          >
-            Skip setup
+          <Link href="/dashboard" className="text-xs uppercase tracking-wider text-[var(--color-text-tertiary)] hover:text-[var(--color-text-secondary)]">
+            Skip
           </Link>
-        </div>
+        </header>
 
         <div className="mb-8">
-          <div className="mb-3 flex items-center justify-between">
-            <span className="text-sm text-muted">
-              Step {step + 1} of {totalSteps}
-            </span>
-            <span className="text-sm font-medium text-foreground">{STEPS[step]}</span>
-          </div>
-          <div className="flex gap-1.5">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-text-tertiary)]">
+            Step {step + 1} of {STEPS.length} · {STEPS[step]}
+          </p>
+          <div className="mt-3 flex gap-1.5">
             {STEPS.map((label, i) => (
               <div
                 key={label}
-                className={cn(
-                  "h-1 flex-1 rounded-full transition-all duration-300",
-                  i < step
-                    ? "bg-accent"
-                    : i === step
-                      ? "bg-accent opacity-60"
-                      : "bg-border",
-                )}
+                className={`h-0.5 flex-1 rounded-full transition-colors ${i <= step ? "bg-[var(--color-text-primary)]" : "bg-[var(--color-border-subtle)]"}`}
               />
             ))}
           </div>
-          <div className="mt-3 flex justify-between">
-            {STEPS.map((label, i) => (
-              <span
-                key={label}
-                className={cn(
-                  "text-xs transition-colors",
-                  i === step ? "font-medium text-accent" : "text-muted",
-                )}
-              >
-                {label}
-              </span>
-            ))}
-          </div>
         </div>
 
-        <div className="relative flex-1 overflow-hidden">
-          <AnimatePresence mode="wait" custom={direction}>
-            <motion.div
-              key={step}
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={transition}
-              className="w-full"
-            >
-              {step === 0 && (
-                <InterestStep
-                  selected={state.interests}
-                  onChange={(interests) => setState((s) => ({ ...s, interests }))}
-                />
-              )}
-              {step === 1 && (
-                <WatchlistStep
-                  interests={state.interests}
-                  selected={state.watchlist}
-                  onChange={(watchlist) => setState((s) => ({ ...s, watchlist }))}
-                />
-              )}
-              {step === 2 && (
-                <LayoutStep
-                  selected={state.layout}
-                  onChange={(layout) => setState((s) => ({ ...s, layout }))}
-                />
-              )}
-              {step === 3 && (
-                <NotificationStep
-                  selected={state.notifications}
-                  onChange={(notifications) => setState((s) => ({ ...s, notifications }))}
-                />
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
+        {step === 0 ? <ExperienceStep value={experience} onChange={setExperience} /> : null}
+        {step === 1 ? <RegionStep value={regions} onToggle={toggleRegion} /> : null}
+        {step === 2 ? <AssetsStep options={filteredAssets} picked={picked} onToggle={togglePick} /> : null}
+        {step === 3 ? <PreviewStep symbols={picked} /> : null}
 
-        <div className="mt-8 flex items-center justify-between border-t border-border pt-6">
+        <div className="mt-10 flex items-center justify-between border-t border-[var(--color-border-subtle)] pt-6">
           <button
             type="button"
-            onClick={back}
+            onClick={() => setStep((s) => Math.max(0, s - 1))}
             disabled={step === 0}
-            className={cn(
-              "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all",
-              step === 0
-                ? "pointer-events-none text-muted opacity-40"
-                : "text-foreground hover:bg-card",
-            )}
+            className={`text-sm uppercase tracking-wider transition-colors ${step === 0 ? "text-[var(--color-text-tertiary)] opacity-40" : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"}`}
           >
-            <ChevronLeft className="h-4 w-4" />
-            Back
+            ← Back
           </button>
-
-          {isLast ? (
-            <button
-              type="button"
-              onClick={finish}
-              disabled={finishing}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-2 text-sm font-semibold text-white transition-all hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                finishing && "opacity-70",
-              )}
-            >
-              {finishing ? (
-                <>
-                  <motion.span
-                    animate={{ rotate: 360 }}
-                    transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
-                    className="inline-block h-4 w-4 rounded-full border-2 border-white border-t-transparent"
-                  />
-                  Setting up...
-                </>
-              ) : (
-                <>
-                  <Check className="h-4 w-4" />
-                  Go to Dashboard
-                </>
-              )}
-            </button>
-          ) : (
+          {step < STEPS.length - 1 ? (
             <button
               type="button"
               onClick={next}
               disabled={!canNext}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-2 text-sm font-semibold text-white transition-all hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                !canNext && "cursor-not-allowed opacity-50",
-              )}
+              className={`rounded-md border border-[var(--color-text-primary)] bg-[var(--color-text-primary)] px-5 py-2 text-sm font-medium uppercase tracking-wider text-[var(--color-canvas)] transition-opacity ${canNext ? "hover:opacity-90" : "opacity-40 cursor-not-allowed"}`}
             >
-              Next
-              <ChevronRight className="h-4 w-4" />
+              Continue →
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={finish}
+              disabled={submitting}
+              className="rounded-md border border-[var(--color-text-primary)] bg-[var(--color-text-primary)] px-5 py-2 text-sm font-medium uppercase tracking-wider text-[var(--color-canvas)] hover:opacity-90 disabled:opacity-50"
+            >
+              {submitting ? "Loading…" : "Open MarketPulse"}
             </button>
           )}
         </div>
       </div>
     </div>
+  );
+}
+
+function ExperienceStep({ value, onChange }: { value: Experience | null; onChange: (v: Experience) => void }) {
+  return (
+    <section>
+      <h1 className="font-display text-3xl text-[var(--color-text-primary)]">What do you already know?</h1>
+      <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
+        We'll calibrate the depth of every explanation. You can switch any time.
+      </p>
+      <div className="mt-6 grid gap-3">
+        {EXPERIENCE_OPTIONS.map((opt) => {
+          const active = value === opt.id;
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => onChange(opt.id)}
+              className={`text-left rounded-lg border p-4 transition-colors ${active ? "border-[var(--color-text-primary)] bg-[var(--color-raised)]" : "border-[var(--color-border-subtle)] bg-[var(--color-surface)] hover:border-[var(--color-border-strong)]"}`}
+            >
+              <p className="font-display text-lg text-[var(--color-text-primary)]">{opt.title}</p>
+              <p className="mt-1 text-sm text-[var(--color-text-secondary)]">{opt.blurb}</p>
+              <p className="mt-2 text-[11px] uppercase tracking-wider text-[var(--color-text-tertiary)]">
+                Default mode: {opt.uiMode}
+              </p>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function RegionStep({ value, onToggle }: { value: Region[]; onToggle: (r: Region) => void }) {
+  return (
+    <section>
+      <h1 className="font-display text-3xl text-[var(--color-text-primary)]">Which markets matter to you?</h1>
+      <p className="mt-2 text-sm text-[var(--color-text-secondary)]">Pick one or more. Affects what we surface first.</p>
+      <div className="mt-6 flex flex-wrap gap-2">
+        {REGION_OPTIONS.map((r) => {
+          const active = value.includes(r.id);
+          return (
+            <button
+              key={r.id}
+              type="button"
+              onClick={() => onToggle(r.id)}
+              className={`rounded-full border px-4 py-2 text-sm transition-colors ${active ? "border-[var(--color-text-primary)] bg-[var(--color-text-primary)] text-[var(--color-canvas)]" : "border-[var(--color-border-subtle)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-strong)]"}`}
+            >
+              {r.label}
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function AssetsStep({
+  options,
+  picked,
+  onToggle,
+}: {
+  options: Array<{ symbol: string; name: string; type: string }>;
+  picked: string[];
+  onToggle: (sym: string) => void;
+}) {
+  return (
+    <section>
+      <h1 className="font-display text-3xl text-[var(--color-text-primary)]">Pick a few to watch</h1>
+      <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
+        Choose 3 to 10. We'll generate insights when world events touch any of them.
+        Picked {picked.length}.
+      </p>
+      <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {options.slice(0, 60).map((a) => {
+          const active = picked.includes(a.symbol);
+          return (
+            <button
+              key={a.symbol}
+              type="button"
+              onClick={() => onToggle(a.symbol)}
+              className={`text-left rounded-md border p-3 transition-colors ${active ? "border-[var(--color-text-primary)] bg-[var(--color-raised)]" : "border-[var(--color-border-subtle)] bg-[var(--color-surface)] hover:border-[var(--color-border-strong)]"}`}
+            >
+              <p className="font-mono-numbers text-sm text-[var(--color-text-primary)]">{a.symbol}</p>
+              <p className="mt-0.5 text-[10px] uppercase tracking-wider text-[var(--color-text-tertiary)] truncate">
+                {a.name}
+              </p>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function PreviewStep({ symbols }: { symbols: string[] }) {
+  const sample = trpc.events.feed.useQuery({ limit: 6 });
+  const events = (sample.data ?? []).filter((e) =>
+    e.insights.some((i) => symbols.includes(i.symbol)),
+  );
+  const display = events.length > 0 ? events.slice(0, 1) : (sample.data ?? []).slice(0, 1);
+
+  return (
+    <section>
+      <h1 className="font-display text-3xl text-[var(--color-text-primary)]">Ready.</h1>
+      <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
+        Here's the kind of insight you'll see when an event touches your watchlist.
+      </p>
+      <div className="mt-6 space-y-3">
+        {display.map((event) => {
+          const ins = event.insights[0];
+          return (
+            <div key={event.id} className="rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-5">
+              <p className="text-[11px] uppercase tracking-wider text-[var(--color-text-tertiary)]">
+                {events.length === 0 ? "Recent example" : "Just happened"} · {event.source}
+              </p>
+              <h2 className="font-display text-xl text-[var(--color-text-primary)] mt-1">{event.title}</h2>
+              {ins?.explanationBeginner ? (
+                <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+                  {ins.explanationBeginner}
+                </p>
+              ) : null}
+              <p className="mt-3 text-[11px] uppercase tracking-wider text-[var(--color-text-tertiary)]">
+                Not advice. Educational.
+              </p>
+            </div>
+          );
+        })}
+        {display.length === 0 ? (
+          <div className="rounded-lg border border-dashed border-[var(--color-border-subtle)] p-6 text-center text-sm text-[var(--color-text-tertiary)]">
+            Listening for the next event…
+          </div>
+        ) : null}
+      </div>
+    </section>
   );
 }

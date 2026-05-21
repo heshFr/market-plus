@@ -1,0 +1,30 @@
+{
+  "totalArticles": 3,
+  "articles": [
+    {
+      "title": "RBI keeps repo rate unchanged at 6.5%",
+      "description": "MPC unanimously voted to hold rates as inflation cools.",
+      "content": "...",
+      "url": "https://gnews.example/rbi-repo-rate-may-2026",
+      "image": "https://gnews.example/img1.jpg",
+      "publishedAt": "2026-05-20T05:30:00Z",
+      "source": { "name": "GNews", "url": "https://gnews.example" }
+    },
+    {
+      "title": "Brent crude crosses $92 on Middle East tensions",
+      "description": "OPEC+ output cuts plus geopolitical risk.",
+      "content": "...",
+      "url": "https://gnews.example/brent-92-may-2026",
+      "image": null,
+      "publishedAt": "2026-05-20T06:00:00Z",
+      "source": { "name": "GNews", "url": "https://gnews.example" }
+    },
+    {
+      "title": "Article with missing url",
+      "description": "Should be skipped",
+      "content": "...",
+      "publishedAt": "2026-05-20T06:30:00Z",
+      "source": { "name": "GNews", "url": "https://gnews.example" }
+    }
+  ]
+}

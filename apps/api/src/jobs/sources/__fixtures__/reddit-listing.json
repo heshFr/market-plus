@@ -1,0 +1,49 @@
+{
+  "kind": "Listing",
+  "data": {
+    "children": [
+      {
+        "kind": "t3",
+        "data": {
+          "id": "rd-1",
+          "title": "RBI minutes reveal divided MPC vote",
+          "selftext": "Two members voted for a 25bp hike.",
+          "permalink": "/r/IndianStockMarket/comments/rd-1/rbi-minutes",
+          "url": "https://reddit.com/r/IndianStockMarket/comments/rd-1",
+          "created_utc": 1747728000,
+          "score": 250,
+          "num_comments": 75,
+          "subreddit": "IndianStockMarket"
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "rd-2",
+          "title": "Random low-quality post",
+          "selftext": "skip me",
+          "permalink": "/r/IndianStockMarket/comments/rd-2/random",
+          "url": "https://reddit.com/r/IndianStockMarket/comments/rd-2",
+          "created_utc": 1747724000,
+          "score": 3,
+          "num_comments": 0,
+          "subreddit": "IndianStockMarket"
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "rd-3",
+          "title": "Nifty technical breakout above 23,000",
+          "selftext": "",
+          "permalink": "/r/IndianStockMarket/comments/rd-3/nifty",
+          "url": "https://reddit.com/r/IndianStockMarket/comments/rd-3",
+          "created_utc": 1747720000,
+          "score": 50,
+          "num_comments": 10,
+          "subreddit": "IndianStockMarket"
+        }
+      }
+    ]
+  }
+}

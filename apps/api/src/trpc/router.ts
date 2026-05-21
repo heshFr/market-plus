@@ -10,6 +10,11 @@ import { userRouter } from "./routers/user.js";
 import { pricesRouter } from "./routers/prices.js";
 import { notificationsRouter } from "./routers/notifications.js";
 import { searchRouter } from "./routers/search.js";
+import { eventsRouter } from "./routers/events.js";
+import { brokersRouter } from "./routers/brokers.js";
+import { predictionsRouter } from "./routers/predictions.js";
+import { adminRouter } from "./routers/admin.js";
+import { flagsRouter } from "./routers/flags.js";
 
 export const appRouter = router({
   assets: assetsRouter,
@@ -23,6 +28,11 @@ export const appRouter = router({
   prices: pricesRouter,
   notifications: notificationsRouter,
   search: searchRouter,
+  events: eventsRouter,
+  brokers: brokersRouter,
+  predictions: predictionsRouter,
+  admin: adminRouter,
+  flags: flagsRouter,
 });
 
 export type AppRouter = typeof appRouter;

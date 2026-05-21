@@ -8,14 +8,22 @@
     "type-check": "turbo type-check",
     "db:generate": "pnpm --filter @marketpulse/db generate",
     "db:migrate": "pnpm --filter @marketpulse/db migrate",
-    "db:push": "pnpm --filter @marketpulse/db push"
+    "db:push": "pnpm --filter @marketpulse/db push",
+    "fetch-page": "node scripts/fetch-page.mjs"
   },
   "devDependencies": {
+    "playwright": "^1.60.0",
+    "tsx": "^4.19.0",
     "turbo": "^2.5.0",
     "typescript": "^5.7.0"
   },
   "packageManager": "pnpm@9.15.0",
   "engines": {
     "node": ">=20"
+  },
+  "pnpm": {
+    "overrides": {
+      "drizzle-orm": "0.39.3"
+    }
   }
 }
